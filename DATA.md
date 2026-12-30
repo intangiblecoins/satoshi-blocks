@@ -6,7 +6,7 @@ content hash of every file.
 
 ## `data/satoshi_blocks.csv`
 
-The list: 22,462 rows, one per block, in height order.
+The list: 22,484 rows, one per block, in height order.
 
 | Column | Meaning |
 |---|---|
@@ -25,33 +25,38 @@ The list: 22,462 rows, one per block, in height order.
 | `agreed` | 1 when the block was on all three lists on December 30, 2026 (the calibration set), else 0. |
 | `grogan` | The block's label on Conor Grogan's ledger at commit `ebdaaf8`: `high`, `med`, `borderline` or empty. His main list is `high` plus `med`. |
 | `wicked` | 1 when the block was on Wicked's updated list on December 30, 2026, else 0. |
-| `basis` | How the block came to be on this list: `seed` (on the starting list and never removed), `seed-restored` (on the starting list, removed, put back), or the rule and date that added it: `audit-2026-12-07`, `comparison-2026-12-30`, `score-2026-12-30`, `cospend-2026-12-30`. |
-| `weak` | 1 when the block is not `agreed` and its `score` is below 0.5. |
+| `basis` | How the block came to be on this list: `seed` (on the starting list and never removed), `seed-restored` (on the starting list, removed, put back), or the rule and date that added it: `audit-2026-12-07`, `comparison-2026-12-30`, `score-2026-12-30`, `cospend-2026-12-30`, `speed-2026-12-30`. |
+| `weak` | 1 when the block is not `agreed` and its `score` is below 0.5. Computed from the score. |
+| `fast` | 1 when the block passes the speed rule: an active lane, and nonce / seconds since the parent of 1.8 million or more over at least 60 seconds. |
+| `on_run` | 1 when the block sits on another miner's run: it shares its start height with three or more unlisted blocks within 100 at a matching rate, or with two or more of which the nearest is within 25. Such a block is on the list only because that run's other blocks were spent (METHODOLOGY.md section 6). |
 | `status` | `unspent` or `spent`, at the tip in `data/tip.json`. |
 | `spent_height`, `spent_txid` | For a spent reward, the block and transaction that spent it. |
 
 `data/satoshi_pubkeys.txt` and `data/satoshi_addresses.txt` are the `pubkey` and `address` columns, one per line, in
 the same order.
 
-Totals: 1,123,102.49 BTC mined; 22,443 rewards unspent, 1,122,152.49 BTC; 19 spent, 950 BTC. Count rewards, not
+Totals: 1,124,202.49 BTC mined; 22,465 rewards unspent, 1,123,252.49 BTC; 19 spent, 950 BTC. Count rewards, not
 address balances: people have sent coins to many of these addresses (8.15 BTC to block 170's alone). Those are not
 block rewards and are not counted here.
 
 ## `data/open_questions.csv`
 
-148 rows: every block where the list, the score and the other two lists do not line up.
+164 rows: every block where the list, the score and the other two lists do not line up.
 
 | Column | Meaning |
 |---|---|
 | `height` | Block height. |
-| `question` | `listed-weak`: on this list with `weak = 1`. `candidate-grogan`, `candidate-wicked`, `candidate-both`: on that list (or both) and not on this one. `unlisted-high`: on no list, cautious score 0.5 or more. |
+| `question` | `listed-on-a-run`: on this list with `on_run = 1`. `listed-weak`: on this list with `weak = 1` and not on a run. `candidate-grogan`, `candidate-wicked`, `candidate-both`: on that list (or both) and not on this one. `unlisted-fast`: on no list, in an active lane, 1.5 MH/s or more over at least a minute. `unlisted-high`: on no list, cautious score 0.5 or more. |
 | `on_list` | 1 when the block is on this list. |
 | `grogan`, `wicked` | As above. |
 | `lane`, `lane_status` | The lane, and `active`, `retired` or `outside`. Only `active` blocks are scored. |
 | `extranonce`, `implied_mhs` | As above. |
-| `counter`, `counter_fit` | `between`, `edge` or `far`; 1 when the extra nonce fits, 0 when it does not, empty for `far`. |
+| `interval_s` | Seconds since the parent block's timestamp. |
+| `counter`, `counter_fit` | `between`, `edge`, `far` or `cluster`; 1 when the extra nonce fits, 0 when it does not, empty when the counter is not read (`far`, `cluster`). |
 | `run_mate` | Blocks to the nearest run-mate that one machine could share with this block; empty when there is none. |
 | `run_mates_100` | How many such run-mates lie within 100 blocks. |
+| `run_others_100`, `run_others_spent` | For a block on a run: how many other unlisted blocks share its start height within 100 heights, at any rate, and how many of those were spent. Empty otherwise. |
+| `weak`, `fast` | As above; `weak` is empty for a block that is not on the list. |
 | `score`, `score_cautious` | As above; empty when the block is not scored. |
 | `status` | `unspent` or `spent`. |
 | `note` | The readings in words, plus a hand-written chain fact where `inputs/notes.csv` has one. |
@@ -69,7 +74,7 @@ block rewards and are not counted here.
 | `extranonce`, `start_height` | The extra nonce, and the height minus it. |
 | `interval_s` | Seconds since the parent block's timestamp (600 for block 1). |
 | `implied_mhs` | As above. |
-| `counter`, `counter_fit` | As above. |
+| `counter`, `counter_fit` | As above. `far` and `cluster` mean the counter was not read for this block. |
 | `counter_chance` | The share of nearby other-miner blocks whose extra nonce the same interval would accept. |
 | `counter_width` | The width of the narrowest bracketing interval, for `between`. |
 | `run_mate`, `run_mates_100` | As above. |
@@ -111,8 +116,8 @@ The files a node cannot give you.
 
 | File | Columns | Meaning |
 |---|---|---|
-| `list.csv` | `height`, `basis`, `weak` | Which blocks are on the list. This is the judgment being published. |
-| `changes.csv` | `date`, `height`, `action`, `rule`, `detail` | Every change since the starting list: `removed`, `added` or `restored`, the rule applied and the evidence. 615 rows. |
+| `list.csv` | `height`, `basis` | Which blocks are on the list. This is the judgment being published. |
+| `changes.csv` | `date`, `height`, `action`, `rule`, `detail` | Every change since the starting list: `removed`, `added` or `restored`, the rule applied and the evidence. 639 rows. |
 | `calibration.csv` | `height`, `mine`, `grogan`, `wicked` | The three lists as read on December 30, 2026: `mine` is this list before that day's changes. The score is calibrated on these. |
 | `spends.csv` | `height`, `spent_height`, `spent_txid` | The spending transaction of each of the 19 spent rewards. |
 | `notes.csv` | `height`, `note` | Hand-written chain facts appended to an open question's note. Empty in this version. |

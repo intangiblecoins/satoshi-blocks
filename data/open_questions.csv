@@ -1,149 +1,165 @@
-height,question,on_list,grogan,wicked,lane,lane_status,extranonce,implied_mhs,counter,counter_fit,run_mate,run_mates_100,score,score_cautious,status,note
-178,candidate-both,0,high,1,S5,active,5,7.173,between,0,,0,0.39909,0.06355,unspent,"off the counter; implies 7.173 MH/s; January 2009, where two counters overlap"
-196,candidate-both,0,high,1,S5,active,28,0.983,between,1,27,1,0.21029,0.13757,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 27 blocks away, 1 within 100); implies 0.983 MH/s; January 2009, where two counters overlap"
-18522,candidate-both,0,high,1,S3,active,79,0.516,between,1,,0,0.72566,0.2289,spent,inside the counter; implies 0.516 MH/s
-25673,candidate-both,0,high,1,S2,active,21,11.822,between,1,,0,0.9924,0.84691,unspent,inside the counter; 4 run-mate(s) within 100 at a much lower rate (two counters crossing); implies 11.822 MH/s
-26824,candidate-both,0,high,1,S2,active,63,0.041,between,1,43,3,0.00499,0.00077,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 43 blocks away, 3 within 100); implies 0.041 MH/s"
-26881,candidate-both,0,high,1,S2,active,94,3.885,edge,1,,0,0.98098,0.83607,unspent,at a counter edge (a restart between its neighbors); 1 run-mate(s) within 100 at a much lower rate (two counters crossing); implies 3.885 MH/s
-27474,candidate-both,0,med,1,S0,active,101,0.032,between,1,93,2,0.00182,0.00027,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 93 blocks away, 2 within 100); implies 0.032 MH/s"
-30183,candidate-both,0,high,1,S2,active,91,0.649,between,1,2,6,0.00361,0.0005,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 6 within 100); implies 0.649 MH/s"
-48308,candidate-both,0,high,1,S2,active,14,5.586,edge,1,,0,0.84339,0.50882,unspent,at a counter edge (a restart between its neighbors); implies 5.586 MH/s
-50878,candidate-both,0,high,1,S0,active,77,15.288,far,,,0,0.83856,0.44113,unspent,"no agreed block within 150 heights, so the counter says nothing; 1 run-mate(s) within 100 at a much lower rate (two counters crossing); implies 15.288 MH/s"
-188,candidate-grogan,0,high,0,S2,active,3,10.815,between,0,,0,0.14552,0.01706,unspent,"off the counter; implies 10.815 MH/s; January 2009, where two counters overlap"
-189,candidate-grogan,0,high,0,S3,active,11,6.838,between,0,,0,0.36722,0.05598,unspent,"off the counter; implies 6.838 MH/s; January 2009, where two counters overlap"
-190,candidate-grogan,0,high,0,S0,active,10,12.214,between,0,,0,0.14552,0.01706,unspent,"off the counter; implies 12.214 MH/s; January 2009, where two counters overlap"
-2172,candidate-grogan,0,high,0,S3,active,11,1.554,edge,1,,0,0.17307,0.16306,unspent,at a counter edge (a restart between its neighbors); implies 1.554 MH/s
-2577,candidate-grogan,0,med,0,S0,active,651,0.331,between,1,2,6,0.00059,0.00043,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 6 within 100); implies 0.331 MH/s"
-17904,candidate-grogan,0,high,0,S4,active,113,0.302,between,1,13,10,8e-05,6e-05,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 13 blocks away, 10 within 100); implies 0.302 MH/s"
-20448,candidate-grogan,0,high,0,S4,active,18,0.31,between,1,7,9,0.00169,0.00019,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 7 blocks away, 9 within 100); implies 0.31 MH/s"
-24372,candidate-grogan,0,high,0,S3,active,312,0.267,between,1,1,10,0.00454,0.00046,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 10 within 100); implies 0.267 MH/s"
-24504,candidate-grogan,0,med,0,S3,active,911,0.794,between,1,4,15,0.02402,0.00204,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 4 blocks away, 15 within 100); implies 0.794 MH/s"
-25163,candidate-grogan,0,high,0,S0,active,688,0.364,between,0,3,8,0.0,0.0,spent,"off the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 8 within 100); implies 0.364 MH/s"
-25593,candidate-grogan,0,med,0,S3,active,3,0.356,between,0,,0,2e-05,0.0,spent,off the counter; implies 0.356 MH/s
-25594,candidate-grogan,0,med,0,S3,active,171,0.33,between,1,14,5,0.00265,0.00031,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 14 blocks away, 5 within 100); implies 0.33 MH/s"
-25602,candidate-grogan,0,high,0,S3,active,387,0.472,between,0,7,3,0.0,0.0,unspent,"off the counter; on a stock run at a matching rate (nearest run-mate 7 blocks away, 3 within 100); implies 0.472 MH/s"
-25735,candidate-grogan,0,high,0,S3,active,47,17.826,edge,1,,0,0.96224,0.5225,unspent,at a counter edge (a restart between its neighbors); implies 17.826 MH/s
-25817,candidate-grogan,0,high,0,S2,active,23,2.029,between,1,,0,0.98678,0.88052,unspent,inside the counter; implies 2.029 MH/s
-25823,candidate-grogan,0,high,0,S0,active,28,3.54,between,1,,0,0.98675,0.88023,unspent,inside the counter; implies 3.54 MH/s
-26253,candidate-grogan,0,high,0,S0,active,52,0.33,between,0,3,9,0.0,0.0,spent,"off the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 9 within 100); implies 0.33 MH/s"
-26335,candidate-grogan,0,high,0,S2,active,3,6.791,edge,1,,0,0.99126,0.86833,unspent,at a counter edge (a restart between its neighbors); implies 6.791 MH/s
-26341,candidate-grogan,0,high,0,S0,active,6,274.05,edge,1,,0,0.99032,0.72512,unspent,at a counter edge (a restart between its neighbors); implies 274.05 MH/s
-26660,candidate-grogan,0,high,0,S0,active,273,0.219,between,1,100,1,0.00231,0.00034,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 100 blocks away, 1 within 100); implies 0.219 MH/s"
-26663,candidate-grogan,0,high,0,S2,active,286,0.607,between,1,271,0,0.99118,0.89758,unspent,"inside the counter; nearest run-mate at a matching rate is 271 blocks away, beyond the 100 the run test counts; implies 0.607 MH/s"
-26668,candidate-grogan,0,high,0,S0,active,291,0.509,between,1,276,0,0.96564,0.77805,unspent,"inside the counter; nearest run-mate at a matching rate is 276 blocks away, beyond the 100 the run test counts; implies 0.509 MH/s"
-26679,candidate-grogan,0,high,0,S0,active,303,0.253,between,1,35,6,0.01328,0.0015,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 35 blocks away, 6 within 100); implies 0.253 MH/s"
-26815,candidate-grogan,0,high,0,S2,active,14,20.73,edge,0,,0,0.01221,0.00068,unspent,"off the counter; implies 20.73 MH/s; inside the cluster of three restarts at blocks 26,798 to 26,819, where the counter test does not apply"
-26817,candidate-grogan,0,high,0,S0,active,20,1.881,edge,0,,0,0.00464,0.0004,unspent,"off the counter; implies 1.881 MH/s; inside the cluster of three restarts at blocks 26,798 to 26,819, where the counter test does not apply"
-34934,candidate-grogan,0,med,0,S0,active,523,0.382,between,1,2,9,0.00407,0.00048,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 9 within 100); implies 0.382 MH/s"
-37782,candidate-grogan,0,high,0,S0,active,18,2.402,far,,,0,0.89668,0.46584,unspent,"no agreed block within 150 heights, so the counter says nothing; 7 run-mate(s) within 100 at a much lower rate (two counters crossing); implies 2.402 MH/s"
-37783,candidate-grogan,0,high,0,S0,active,21,1.846,far,,,0,0.94129,0.65641,unspent,"no agreed block within 150 heights, so the counter says nothing; implies 1.846 MH/s"
-37793,candidate-grogan,0,high,0,S2,active,34,10.146,far,,,0,0.97695,0.76565,unspent,"no agreed block within 150 heights, so the counter says nothing; implies 10.146 MH/s"
-48395,candidate-grogan,0,med,0,S0,active,916,0.047,between,1,557,0,0.4087,0.14315,spent,"inside the counter; nearest run-mate at a matching rate is 557 blocks away, beyond the 100 the run test counts; implies 0.047 MH/s"
-48438,candidate-grogan,0,med,0,S2,active,1462,0.333,between,1,1095,0,0.33096,0.11343,spent,"inside the counter; nearest run-mate at a matching rate is 1095 blocks away, beyond the 100 the run test counts; implies 0.333 MH/s"
-51479,candidate-grogan,0,high,0,S0,active,24,5.089,edge,1,,0,0.90527,0.64732,unspent,at a counter edge (a restart between its neighbors); implies 5.089 MH/s
-53003,candidate-grogan,0,med,0,S0,active,175,0.351,edge,1,11,1,4e-05,1e-05,spent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 11 blocks away, 1 within 100); implies 0.351 MH/s"
-127,candidate-wicked,0,,1,,outside,6,0.192,edge,1,4,1,,,unspent,nonce outside every lane: not scored
-1921,candidate-wicked,0,,1,S4,active,5,0.041,edge,1,1,3,0.00296,0.00177,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 1 blocks away, 3 within 100); implies 0.041 MH/s; January 2009, where two counters overlap"
-5176,candidate-wicked,0,,1,,outside,13,0.259,between,1,,0,,,unspent,nonce outside every lane: not scored
-13812,candidate-wicked,0,,1,S4,active,2,0.038,edge,1,33,5,9e-05,9e-05,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 33 blocks away, 5 within 100); implies 0.038 MH/s"
-25053,candidate-wicked,0,borderline,1,S2,active,94,0.081,between,1,27,10,0.01678,0.00205,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 27 blocks away, 10 within 100); implies 0.081 MH/s"
-25816,candidate-wicked,0,,1,S2,active,39,0.362,between,1,1,7,0.00015,2e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 7 within 100); implies 0.362 MH/s"
-25819,candidate-wicked,0,,1,,outside,42,0.362,between,1,1,7,,,unspent,nonce outside every lane: not scored
-26866,candidate-wicked,0,,1,S2,active,13,0.182,edge,1,1,5,3e-05,0.0,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 1 blocks away, 5 within 100); implies 0.182 MH/s"
-26870,candidate-wicked,0,,1,,outside,25,0.237,edge,1,1,1,,,unspent,nonce outside every lane: not scored
-29353,candidate-wicked,0,borderline,1,S2,active,29,0.299,between,1,27,3,0.00348,0.00054,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 27 blocks away, 3 within 100); implies 0.299 MH/s"
-29566,candidate-wicked,0,borderline,1,S2,active,77,0.289,between,1,1,7,0.00016,2e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 7 within 100); implies 0.289 MH/s"
-35556,candidate-wicked,0,,1,,outside,164,0.321,between,0,267,0,,,unspent,nonce outside every lane: not scored
-36191,candidate-wicked,0,,1,S3,retired,7,0.349,edge,1,,0,,,unspent,nonce in lane S3 after it was retired: not scored
-37735,candidate-wicked,0,,1,,outside,16,0.268,far,,,0,,,unspent,nonce outside every lane: not scored
-37736,candidate-wicked,0,,1,,outside,17,0.281,far,,,0,,,unspent,nonce outside every lane: not scored
-37768,candidate-wicked,0,,1,,outside,85,0.281,far,,5,21,,,unspent,nonce outside every lane: not scored
-39734,candidate-wicked,0,,1,,outside,498,0.245,between,0,148,0,,,unspent,nonce outside every lane: not scored
-41189,candidate-wicked,0,,1,,outside,86,0.234,edge,1,5,4,,,unspent,nonce outside every lane: not scored
-42574,candidate-wicked,0,,1,S5,retired,463,0.371,between,1,13,2,,,unspent,nonce in lane S5 after it was retired: not scored
-43394,candidate-wicked,0,,1,,outside,29,0.2,edge,1,,0,,,unspent,nonce outside every lane: not scored
-43400,candidate-wicked,0,,1,,outside,58,0.295,edge,1,2,1,,,unspent,nonce outside every lane: not scored
-45329,candidate-wicked,0,,1,S5,retired,310,0.404,between,1,,0,,,unspent,nonce in lane S5 after it was retired: not scored
-45937,candidate-wicked,0,,1,,outside,215,0.363,between,0,698,0,,,unspent,nonce outside every lane: not scored
-45939,candidate-wicked,0,,1,,outside,240,0.432,between,1,189,0,,,unspent,nonce outside every lane: not scored
-46684,candidate-wicked,0,,1,S5,retired,4,0.33,edge,1,,0,,,unspent,nonce in lane S5 after it was retired: not scored
-46710,candidate-wicked,0,,1,S5,retired,196,0.067,between,1,,0,,,unspent,nonce in lane S5 after it was retired: not scored
-46993,candidate-wicked,0,,1,S3,retired,2084,0.197,between,0,,0,,,unspent,nonce in lane S3 after it was retired: not scored
-47887,candidate-wicked,0,,1,,outside,391,50.254,between,1,,0,,,unspent,nonce outside every lane: not scored
-49439,candidate-wicked,0,,1,,outside,19,0.279,edge,1,5,7,,,unspent,nonce outside every lane: not scored
-49452,candidate-wicked,0,,1,,outside,341,0.439,between,1,,0,,,unspent,nonce outside every lane: not scored
-50871,candidate-wicked,0,,1,,outside,29,0.492,far,,9,2,,,unspent,nonce outside every lane: not scored
-51482,candidate-wicked,0,,1,,outside,20,0.353,edge,1,153,0,,,unspent,nonce outside every lane: not scored
-51498,candidate-wicked,0,,1,,outside,333,0.415,between,1,,0,,,unspent,nonce outside every lane: not scored
-51569,candidate-wicked,0,,1,,outside,615,0.445,between,1,539,0,,,unspent,nonce outside every lane: not scored
-52196,candidate-wicked,0,,1,,outside,22,0.266,edge,1,,0,,,unspent,nonce outside every lane: not scored
-52233,candidate-wicked,0,,1,,outside,271,0.286,between,1,,0,,,unspent,nonce outside every lane: not scored
-52306,candidate-wicked,0,,1,S3,retired,1436,0.241,between,1,376,0,,,unspent,nonce in lane S3 after it was retired: not scored
-52995,candidate-wicked,0,,1,,outside,9,0.333,edge,1,2,1,,,unspent,nonce outside every lane: not scored
-53362,candidate-wicked,0,,1,,outside,4,0.191,edge,1,45,1,,,unspent,nonce outside every lane: not scored
-53442,candidate-wicked,0,,1,,outside,769,0.45,between,1,89,1,,,unspent,nonce outside every lane: not scored
-53721,candidate-wicked,0,,1,,outside,12,0.311,between,0,77,1,,,unspent,nonce outside every lane: not scored
-54065,candidate-wicked,0,,1,,outside,30,0.254,edge,1,,0,,,unspent,nonce outside every lane: not scored
-54066,candidate-wicked,0,,1,,outside,184,0.422,edge,1,,0,,,unspent,nonce outside every lane: not scored
-54068,candidate-wicked,0,,1,,outside,241,0.322,edge,0,127,0,,,unspent,nonce outside every lane: not scored
-54069,candidate-wicked,0,,1,,outside,242,0.285,edge,0,126,0,,,unspent,nonce outside every lane: not scored
-26,listed-weak,1,high,0,S5,active,5,0.862,between,0,,0,0.00314,0.00194,unspent,"off the counter; implies 0.862 MH/s; January 2009, where two counters overlap"
-27,listed-weak,1,high,0,S5,active,16,24.49,between,0,,0,0.13829,0.01609,unspent,"off the counter; implies 24.49 MH/s; January 2009, where two counters overlap"
-28,listed-weak,1,,1,S4,active,9,0.078,between,0,,0,0.00019,0.00012,unspent,"off the counter; implies 0.078 MH/s; January 2009, where two counters overlap"
-29,listed-weak,1,,1,S5,active,13,58.438,between,0,,0,0.05978,0.0064,unspent,"off the counter; implies 58.438 MH/s; January 2009, where two counters overlap"
-77,listed-weak,1,,1,S3,active,14,0.511,between,1,1,1,0.04104,0.02455,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 1 within 100); implies 0.511 MH/s; January 2009, where two counters overlap"
-79,listed-weak,1,,1,S5,active,3,0.301,between,1,,0,0.17715,0.11239,unspent,"inside the counter; implies 0.301 MH/s; January 2009, where two counters overlap"
-184,listed-weak,1,,1,S4,active,2,0.191,edge,1,,0,0.02456,0.01519,unspent,"at a counter edge (a restart between its neighbors); implies 0.191 MH/s; January 2009, where two counters overlap"
-2173,listed-weak,1,,1,S2,active,4,1.202,edge,1,,0,0.17307,0.16306,unspent,at a counter edge (a restart between its neighbors); implies 1.202 MH/s
-2174,listed-weak,1,,1,S5,active,7,3.361,edge,1,,0,0.48002,0.43394,unspent,at a counter edge (a restart between its neighbors); implies 3.361 MH/s
-2175,listed-weak,1,,1,S4,active,8,6.807,edge,1,,0,0.49734,0.43241,unspent,at a counter edge (a restart between its neighbors); implies 6.807 MH/s
-2177,listed-weak,1,,1,S0,active,9,8.812,edge,1,,0,0.4977,0.43277,unspent,at a counter edge (a restart between its neighbors); implies 8.812 MH/s
-2404,listed-weak,1,borderline,1,S0,active,14,0.007,between,1,,0,0.00501,0.00489,unspent,inside the counter; implies 0.007 MH/s
-5173,listed-weak,1,,1,S0,active,9,0.953,edge,1,,0,0.0198,0.01951,unspent,at a counter edge (a restart between its neighbors); implies 0.953 MH/s
-9786,listed-weak,1,borderline,1,S3,active,31,0.223,between,1,,0,0.12618,0.09891,unspent,inside the counter; implies 0.223 MH/s
-11003,listed-weak,1,,1,S2,active,2599,0.443,edge,1,,0,0.39355,0.38694,unspent,at a counter edge (a restart between its neighbors); implies 0.443 MH/s
-11004,listed-weak,1,,1,S0,active,2613,0.267,edge,1,,0,0.1012,0.0987,unspent,at a counter edge (a restart between its neighbors); implies 0.267 MH/s
-15078,listed-weak,1,borderline,1,S5,active,29,0.179,between,1,,0,0.02105,0.01976,unspent,inside the counter; implies 0.179 MH/s
-17335,listed-weak,1,,1,S3,active,1,0.617,edge,1,,0,0.01101,0.01093,unspent,at a counter edge (a restart between its neighbors); implies 0.617 MH/s
-17674,listed-weak,1,borderline,1,S4,active,91,0.087,between,1,835,0,0.01555,0.01475,unspent,"inside the counter; nearest run-mate at a matching rate is 835 blocks away, beyond the 100 the run test counts; implies 0.087 MH/s"
-19114,listed-weak,1,,1,S0,active,7,0.084,between,1,,0,0.24484,0.03732,unspent,inside the counter; implies 0.084 MH/s
-19115,listed-weak,1,,1,S2,active,15,0.019,between,1,,0,0.24484,0.03732,unspent,inside the counter; implies 0.019 MH/s
-23138,listed-weak,1,,1,S3,active,13,0.085,edge,1,,0,0.07192,0.00946,unspent,at a counter edge (a restart between its neighbors); implies 0.085 MH/s
-23140,listed-weak,1,,1,S3,active,21,0.724,edge,1,,0,0.48282,0.09636,unspent,at a counter edge (a restart between its neighbors); implies 0.724 MH/s
-23511,listed-weak,1,borderline,1,S3,active,13,0.943,between,1,3,1,0.00041,5e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 1 within 100); implies 0.943 MH/s"
-25988,listed-weak,1,,1,S2,active,665,0.306,edge,1,,0,0.22684,0.04355,unspent,at a counter edge (a restart between its neighbors); implies 0.306 MH/s
-25990,listed-weak,1,,1,S0,active,676,0.156,edge,1,635,0,0.22684,0.04355,unspent,"at a counter edge (a restart between its neighbors); nearest run-mate at a matching rate is 635 blocks away, beyond the 100 the run test counts; implies 0.156 MH/s"
-26595,listed-weak,1,,1,S2,active,5,0.338,edge,1,,0,0.04547,0.00725,unspent,at a counter edge (a restart between its neighbors); implies 0.338 MH/s
-26798,listed-weak,1,high,0,S2,active,12,1.579,edge,0,,0,0.00331,0.0004,unspent,"off the counter; implies 1.579 MH/s; inside the cluster of three restarts at blocks 26,798 to 26,819, where the counter test does not apply"
-26809,listed-weak,1,high,0,S2,active,45,62.132,edge,0,,0,0.07482,0.00207,unspent,"off the counter; implies 62.132 MH/s; inside the cluster of three restarts at blocks 26,798 to 26,819, where the counter test does not apply"
-26813,listed-weak,1,high,0,S0,active,115,16.199,edge,0,,0,0.29375,0.03137,unspent,"off the counter; implies 16.199 MH/s; inside the cluster of three restarts at blocks 26,798 to 26,819, where the counter test does not apply"
-26822,listed-weak,1,borderline,1,S0,active,11,0.069,between,1,,0,0.01242,0.00194,unspent,inside the counter; implies 0.069 MH/s
-27301,listed-weak,1,,1,S2,active,9,0.464,edge,1,,0,0.0143,0.00225,unspent,at a counter edge (a restart between its neighbors); implies 0.464 MH/s
-27400,listed-weak,1,,1,S0,active,667,0.902,edge,1,,0,0.48367,0.12653,unspent,at a counter edge (a restart between its neighbors); implies 0.902 MH/s
-27404,listed-weak,1,,1,S2,active,691,0.09,edge,1,,0,0.33978,0.07372,unspent,at a counter edge (a restart between its neighbors); implies 0.09 MH/s
-27449,listed-weak,1,,1,S0,active,4,0.46,edge,1,,0,0.0143,0.00225,unspent,at a counter edge (a restart between its neighbors); implies 0.46 MH/s
-28799,listed-weak,1,,0,S0,active,9,9.057,edge,0,,0,0.01544,0.00092,unspent,off the counter; implies 9.057 MH/s
-29361,listed-weak,1,borderline,1,S0,active,52,0.157,between,1,,0,0.05652,0.00906,unspent,inside the counter; implies 0.157 MH/s
-29570,listed-weak,1,borderline,1,S2,active,85,0.172,between,1,,0,0.05081,0.00811,unspent,inside the counter; implies 0.172 MH/s
-29666,listed-weak,1,borderline,1,S0,active,14,0.449,edge,1,,0,0.01967,0.0031,unspent,at a counter edge (a restart between its neighbors); implies 0.449 MH/s
-32576,listed-weak,1,borderline,1,S0,active,86,0.115,between,1,,0,0.1257,0.02112,unspent,inside the counter; implies 0.115 MH/s
-40555,listed-weak,1,borderline,1,S0,active,3529,0.493,between,1,33,1,0.05128,0.01073,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 33 blocks away, 1 within 100); implies 0.493 MH/s"
-45310,listed-weak,1,,1,S0,active,15,0.277,edge,1,,0,0.00191,0.00051,unspent,at a counter edge (a restart between its neighbors); implies 0.277 MH/s
-46006,listed-weak,1,borderline,1,S2,active,797,0.136,between,1,,0,0.28617,0.09298,unspent,inside the counter; implies 0.136 MH/s
-47674,listed-weak,1,borderline,1,S0,active,109,0.125,between,1,91,1,0.00105,0.00028,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 91 blocks away, 1 within 100); implies 0.125 MH/s"
-47751,listed-weak,1,borderline,1,S2,active,1010,0.683,between,1,670,0,0.40322,0.14718,unspent,"inside the counter; nearest run-mate at a matching rate is 670 blocks away, beyond the 100 the run test counts; implies 0.683 MH/s"
-47762,listed-weak,1,borderline,1,S0,active,1222,0.151,between,1,1220,0,0.31275,0.10367,unspent,"inside the counter; nearest run-mate at a matching rate is 1220 blocks away, beyond the 100 the run test counts; implies 0.151 MH/s"
-47772,listed-weak,1,borderline,1,S0,active,1346,0.186,between,1,1344,0,0.30155,0.09911,unspent,"inside the counter; nearest run-mate at a matching rate is 1344 blocks away, beyond the 100 the run test counts; implies 0.186 MH/s"
-48219,listed-weak,1,,1,S2,active,988,0.324,edge,1,78,1,0.00085,0.00023,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 78 blocks away, 1 within 100); implies 0.324 MH/s"
-49415,listed-weak,1,,0,S0,active,4,0.173,edge,1,71,2,0.00059,0.00016,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 71 blocks away, 2 within 100); implies 0.173 MH/s"
-49423,listed-weak,1,med,0,S0,active,81,0.359,edge,1,3233,0,0.00277,0.00074,unspent,"at a counter edge (a restart between its neighbors); nearest run-mate at a matching rate is 3233 blocks away, beyond the 100 the run test counts; implies 0.359 MH/s"
-50883,listed-weak,1,,1,S0,active,235,0.171,between,1,203,0,0.09012,0.02555,unspent,"inside the counter; nearest run-mate at a matching rate is 203 blocks away, beyond the 100 the run test counts; implies 0.171 MH/s"
-50958,listed-weak,1,borderline,1,S2,active,1062,0.139,between,1,,0,0.445,0.16396,unspent,inside the counter; implies 0.139 MH/s
-52230,listed-weak,1,,1,S2,active,216,0.812,between,1,206,0,0.08638,0.02454,unspent,"inside the counter; nearest run-mate at a matching rate is 206 blocks away, beyond the 100 the run test counts; implies 0.812 MH/s"
-52690,listed-weak,1,borderline,1,S0,active,833,0.057,between,1,287,0,0.27229,0.08757,unspent,"inside the counter; nearest run-mate at a matching rate is 287 blocks away, beyond the 100 the run test counts; implies 0.057 MH/s"
-52749,listed-weak,1,borderline,1,S2,active,2382,0.095,between,1,2329,0,0.27229,0.08757,unspent,"inside the counter; nearest run-mate at a matching rate is 2329 blocks away, beyond the 100 the run test counts; implies 0.095 MH/s"
-53042,listed-weak,1,borderline,1,S0,active,1015,0.171,between,1,,0,0.27229,0.08757,unspent,inside the counter; implies 0.171 MH/s
-53101,listed-weak,1,borderline,1,S2,active,2477,0.085,between,1,267,0,0.39925,0.13874,unspent,"inside the counter; nearest run-mate at a matching rate is 267 blocks away, beyond the 100 the run test counts; implies 0.085 MH/s"
-53369,listed-weak,1,,1,S2,active,13,0.851,edge,1,219,0,0.00228,0.00061,unspent,"at a counter edge (a restart between its neighbors); nearest run-mate at a matching rate is 219 blocks away, beyond the 100 the run test counts; implies 0.851 MH/s"
-174,unlisted-high,0,,0,S5,active,19,0.418,between,1,,0,0.70407,0.5868,unspent,"inside the counter; implies 0.418 MH/s; January 2009, where two counters overlap"
-53363,unlisted-high,0,,0,S2,active,2,20.972,edge,1,,0,0.90541,0.59757,unspent,at a counter edge (a restart between its neighbors); implies 20.972 MH/s
+height,question,on_list,grogan,wicked,lane,lane_status,extranonce,implied_mhs,interval_s,counter,counter_fit,run_mate,run_mates_100,run_others_100,run_others_spent,weak,fast,score,score_cautious,status,note
+196,candidate-both,0,high,1,S5,active,28,0.983,821,between,1,27,1,,,,0,0.21029,0.13757,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 27 blocks away, 1 within 100); implies 0.983 MH/s over 821 s; January 2009, where two counters overlap"
+3725,candidate-both,0,med,1,S5,active,46,0.145,1316,between,1,4,3,3,0,,0,0.00023,0.00019,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 4 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 0 spent; implies 0.145 MH/s over 1316 s"
+18522,candidate-both,0,high,1,S3,active,79,0.516,1323,between,1,,0,,,,0,0.72566,0.2289,spent,inside the counter; implies 0.516 MH/s over 1323 s
+26824,candidate-both,0,high,1,S2,active,63,0.041,5190,between,1,43,3,3,3,,0,0.00499,0.00077,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 43 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 3 spent; implies 0.041 MH/s over 5190 s"
+27474,candidate-both,0,med,1,S0,active,101,0.032,2347,between,1,93,2,,,,0,0.00182,0.00027,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 93 blocks away, 2 within 100); implies 0.032 MH/s over 2347 s"
+30183,candidate-both,0,high,1,S2,active,91,0.649,1238,between,1,2,6,6,6,,0,0.00361,0.0005,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 0.649 MH/s over 1238 s"
+2172,candidate-grogan,0,high,0,S3,active,11,1.554,1737,edge,1,,0,,,,0,0.17307,0.16306,unspent,at a counter edge (a restart between its neighbors); implies 1.554 MH/s over 1737 s
+2577,candidate-grogan,0,med,0,S0,active,651,0.331,372,between,1,2,6,6,6,,0,0.00059,0.00043,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 0.331 MH/s over 372 s"
+17904,candidate-grogan,0,high,0,S4,active,113,0.302,226,between,1,13,10,10,10,,0,8e-05,6e-05,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 13 blocks away, 10 within 100); of that run's other 10 block(s) within 100, 10 spent; implies 0.302 MH/s over 226 s"
+20448,candidate-grogan,0,high,0,S4,active,18,0.31,170,between,1,7,9,9,9,,0,0.00169,0.00019,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 7 blocks away, 9 within 100); of that run's other 9 block(s) within 100, 9 spent; implies 0.31 MH/s over 170 s"
+24372,candidate-grogan,0,high,0,S3,active,312,0.267,827,between,1,1,10,10,10,,0,0.00454,0.00046,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 10 within 100); of that run's other 10 block(s) within 100, 10 spent; implies 0.267 MH/s over 827 s"
+24504,candidate-grogan,0,med,0,S3,active,911,0.794,65,between,1,4,15,15,15,,0,0.02402,0.00204,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 4 blocks away, 15 within 100); of that run's other 15 block(s) within 100, 15 spent; implies 0.794 MH/s over 65 s"
+25163,candidate-grogan,0,high,0,S0,active,688,0.364,3375,between,0,3,8,8,8,,0,0.0,0.0,spent,"off the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 8 within 100); of that run's other 8 block(s) within 100, 8 spent; implies 0.364 MH/s over 3375 s"
+25593,candidate-grogan,0,med,0,S3,active,3,0.356,3420,between,0,,0,,,,0,2e-05,0.0,spent,off the counter; implies 0.356 MH/s over 3420 s
+25594,candidate-grogan,0,med,0,S3,active,171,0.33,210,between,1,14,5,5,5,,0,0.00265,0.00031,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 14 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.33 MH/s over 210 s"
+25602,candidate-grogan,0,high,0,S3,active,387,0.472,2286,between,0,7,3,3,0,,0,0.0,0.0,unspent,"off the counter; on a stock run at a matching rate (nearest run-mate 7 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 0 spent; implies 0.472 MH/s over 2286 s"
+26253,candidate-grogan,0,high,0,S0,active,52,0.33,3572,between,0,3,9,9,9,,0,0.0,0.0,spent,"off the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 9 within 100); of that run's other 9 block(s) within 100, 9 spent; implies 0.33 MH/s over 3572 s"
+26341,candidate-grogan,0,high,0,S0,active,6,274.05,7,edge,1,,0,,,,0,0.99032,0.72512,unspent,at a counter edge (a restart between its neighbors); implies 274.05 MH/s over 7 s
+26660,candidate-grogan,0,high,0,S0,active,273,0.219,2160,between,1,100,1,,,,0,0.00231,0.00034,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 100 blocks away, 1 within 100); implies 0.219 MH/s over 2160 s"
+26663,candidate-grogan,0,high,0,S2,active,286,0.607,2280,between,1,271,0,,,,0,0.99118,0.89758,unspent,"inside the counter; nearest run-mate at a matching rate is 271 blocks away, beyond the 100 the run test counts; implies 0.607 MH/s over 2280 s"
+26668,candidate-grogan,0,high,0,S0,active,291,0.509,3381,between,1,276,0,,,,0,0.96564,0.77805,unspent,"inside the counter; nearest run-mate at a matching rate is 276 blocks away, beyond the 100 the run test counts; implies 0.509 MH/s over 3381 s"
+26679,candidate-grogan,0,high,0,S0,active,303,0.253,270,between,1,35,6,6,6,,0,0.01328,0.0015,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 35 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 0.253 MH/s over 270 s"
+34934,candidate-grogan,0,med,0,S0,active,523,0.382,1054,between,1,2,9,9,9,,0,0.00407,0.00048,spent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 9 within 100); of that run's other 9 block(s) within 100, 9 spent; implies 0.382 MH/s over 1054 s"
+48395,candidate-grogan,0,med,0,S0,active,916,0.047,1514,between,1,557,0,,,,0,0.4087,0.14315,spent,"inside the counter; nearest run-mate at a matching rate is 557 blocks away, beyond the 100 the run test counts; implies 0.047 MH/s over 1514 s"
+48438,candidate-grogan,0,med,0,S2,active,1462,0.333,1100,between,1,1095,0,,,,0,0.33096,0.11343,spent,"inside the counter; nearest run-mate at a matching rate is 1095 blocks away, beyond the 100 the run test counts; implies 0.333 MH/s over 1100 s"
+53003,candidate-grogan,0,med,0,S0,active,175,0.351,827,edge,1,11,1,,,,0,4e-05,1e-05,spent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 11 blocks away, 1 within 100); implies 0.351 MH/s over 827 s"
+127,candidate-wicked,0,,1,,outside,6,0.192,2066,edge,1,4,1,,,,0,,,unspent,nonce outside every lane: not scored
+5176,candidate-wicked,0,,1,,outside,13,0.259,1255,between,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+25816,candidate-wicked,0,,1,S2,active,39,0.362,655,between,1,1,7,7,0,,0,0.00015,2e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 7 within 100); of that run's other 7 block(s) within 100, 0 spent; implies 0.362 MH/s over 655 s"
+25819,candidate-wicked,0,,1,,outside,42,0.362,631,between,1,1,7,7,0,,0,,,unspent,nonce outside every lane: not scored
+26866,candidate-wicked,0,,1,S2,active,13,0.182,2305,edge,1,1,5,5,5,,0,3e-05,0.0,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 1 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.182 MH/s over 2305 s"
+26870,candidate-wicked,0,,1,,outside,25,0.237,1575,edge,1,1,1,,,,0,,,unspent,nonce outside every lane: not scored
+29353,candidate-wicked,0,borderline,1,S2,active,29,0.299,154,between,1,27,3,3,0,,0,0.00348,0.00054,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 27 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 0 spent; implies 0.299 MH/s over 154 s"
+35556,candidate-wicked,0,,1,,outside,164,0.321,771,between,0,267,0,,,,0,,,unspent,nonce outside every lane: not scored
+36191,candidate-wicked,0,,1,S3,retired,7,0.349,1542,edge,1,,0,,,,0,,,unspent,nonce in lane S3 after it was retired: not scored
+37735,candidate-wicked,0,,1,,outside,16,0.268,222,far,,,0,,,,0,,,unspent,nonce outside every lane: not scored
+37736,candidate-wicked,0,,1,,outside,17,0.281,625,far,,,0,,,,0,,,unspent,nonce outside every lane: not scored
+37768,candidate-wicked,0,,1,,outside,85,0.281,315,far,,5,21,21,15,,0,,,unspent,nonce outside every lane: not scored
+39734,candidate-wicked,0,,1,,outside,498,0.245,661,between,0,148,0,,,,0,,,unspent,nonce outside every lane: not scored
+41189,candidate-wicked,0,,1,,outside,86,0.234,463,edge,1,5,4,4,2,,0,,,unspent,nonce outside every lane: not scored
+42574,candidate-wicked,0,,1,S5,retired,463,0.371,49,between,1,13,2,2,0,,0,,,unspent,nonce in lane S5 after it was retired: not scored
+43394,candidate-wicked,0,,1,,outside,29,0.2,635,edge,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+43400,candidate-wicked,0,,1,,outside,58,0.295,178,edge,1,2,1,,,,0,,,unspent,nonce outside every lane: not scored
+45329,candidate-wicked,0,,1,S5,retired,310,0.404,492,between,1,,0,,,,0,,,unspent,nonce in lane S5 after it was retired: not scored
+45937,candidate-wicked,0,,1,,outside,215,0.363,858,between,0,698,0,,,,0,,,unspent,nonce outside every lane: not scored
+45939,candidate-wicked,0,,1,,outside,240,0.432,184,between,1,189,0,,,,0,,,unspent,nonce outside every lane: not scored
+46684,candidate-wicked,0,,1,S5,retired,4,0.33,421,edge,1,,0,,,,0,,,unspent,nonce in lane S5 after it was retired: not scored
+46710,candidate-wicked,0,,1,S5,retired,196,0.067,10,between,1,,0,,,,0,,,unspent,nonce in lane S5 after it was retired: not scored
+46993,candidate-wicked,0,,1,S3,retired,2084,0.197,30,between,0,,0,,,,0,,,unspent,nonce in lane S3 after it was retired: not scored
+47887,candidate-wicked,0,,1,,outside,391,50.254,54,between,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+49439,candidate-wicked,0,,1,,outside,19,0.279,767,edge,1,5,7,7,1,,0,,,unspent,nonce outside every lane: not scored
+49452,candidate-wicked,0,,1,,outside,341,0.439,240,between,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+50871,candidate-wicked,0,,1,,outside,29,0.492,1048,far,,9,2,2,2,,0,,,unspent,nonce outside every lane: not scored
+51482,candidate-wicked,0,,1,,outside,20,0.353,1155,edge,1,153,0,,,,0,,,unspent,nonce outside every lane: not scored
+51498,candidate-wicked,0,,1,,outside,333,0.415,77,between,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+51569,candidate-wicked,0,,1,,outside,615,0.445,141,between,1,539,0,,,,0,,,unspent,nonce outside every lane: not scored
+52196,candidate-wicked,0,,1,,outside,22,0.266,293,edge,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+52233,candidate-wicked,0,,1,,outside,271,0.286,108,between,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+52306,candidate-wicked,0,,1,S3,retired,1436,0.241,188,between,1,376,0,,,,0,,,unspent,nonce in lane S3 after it was retired: not scored
+52995,candidate-wicked,0,,1,,outside,9,0.333,44,edge,1,2,1,,,,0,,,unspent,nonce outside every lane: not scored
+53362,candidate-wicked,0,,1,,outside,4,0.191,912,edge,1,45,1,,,,0,,,unspent,nonce outside every lane: not scored
+53442,candidate-wicked,0,,1,,outside,769,0.45,425,between,1,89,1,,,,0,,,unspent,nonce outside every lane: not scored
+53721,candidate-wicked,0,,1,,outside,12,0.311,1438,between,0,77,1,,,,0,,,unspent,nonce outside every lane: not scored
+54065,candidate-wicked,0,,1,,outside,30,0.254,169,edge,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+54066,candidate-wicked,0,,1,,outside,184,0.422,590,edge,1,,0,,,,0,,,unspent,nonce outside every lane: not scored
+54068,candidate-wicked,0,,1,,outside,241,0.322,760,edge,0,127,0,,,,0,,,unspent,nonce outside every lane: not scored
+54069,candidate-wicked,0,,1,,outside,242,0.285,998,edge,0,126,0,,,,0,,,unspent,nonce outside every lane: not scored
+1921,listed-on-a-run,1,,1,S4,active,5,0.041,3180,edge,1,1,3,3,3,1,0,0.00296,0.00177,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 1 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 3 spent; implies 0.041 MH/s over 3180 s; January 2009, where two counters overlap"
+5178,listed-on-a-run,1,med,1,S3,active,22,0.477,481,between,1,6,4,4,4,0,0,0.00019,0.00018,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 6 blocks away, 4 within 100); of that run's other 4 block(s) within 100, 4 spent; implies 0.477 MH/s over 481 s"
+6347,listed-on-a-run,1,high,1,S5,active,204,0.738,1490,between,1,51,5,5,4,0,0,0.00714,0.00574,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 51 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 4 spent; implies 0.738 MH/s over 1490 s"
+6540,listed-on-a-run,1,high,1,S3,active,1085,0.507,474,between,1,50,4,4,4,0,0,0.02798,0.01422,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 50 blocks away, 4 within 100); of that run's other 4 block(s) within 100, 4 spent; implies 0.507 MH/s over 474 s"
+7551,listed-on-a-run,1,high,1,S2,active,502,1.073,458,between,1,78,3,3,3,0,0,0.24937,0.18918,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 78 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 3 spent; implies 1.073 MH/s over 458 s"
+8146,listed-on-a-run,1,high,1,S3,active,483,0.984,523,between,1,8,2,2,2,0,0,0.00043,0.00034,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 8 blocks away, 2 within 100); of that run's other 2 block(s) within 100, 2 spent; implies 0.984 MH/s over 523 s"
+12054,listed-on-a-run,1,high,1,S3,active,436,0.941,812,between,1,18,6,6,6,0,0,0.00038,0.0003,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 18 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 0.941 MH/s over 812 s"
+13228,listed-on-a-run,1,high,1,S0,active,275,0.492,877,between,1,8,4,4,4,0,0,0.00028,0.00023,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 8 blocks away, 4 within 100); of that run's other 4 block(s) within 100, 4 spent; implies 0.492 MH/s over 877 s"
+13812,listed-on-a-run,1,,1,S4,active,2,0.038,5481,edge,1,33,5,5,5,1,0,9e-05,9e-05,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 33 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.038 MH/s over 5481 s"
+14070,listed-on-a-run,1,high,1,S5,active,1061,0.794,647,between,1,56,3,3,3,0,0,0.05443,0.01887,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 56 blocks away, 3 within 100); of that run's other 3 block(s) within 100, 3 spent; implies 0.794 MH/s over 647 s"
+14453,listed-on-a-run,1,high,1,S2,active,28,2.342,548,between,1,18,5,5,5,0,1,0.02761,0.02255,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 18 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 2.342 MH/s over 548 s"
+15738,listed-on-a-run,1,high,1,S4,active,151,0.47,1123,between,1,26,12,12,12,0,0,0.00477,0.00411,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 26 blocks away, 12 within 100); of that run's other 12 block(s) within 100, 12 spent; implies 0.47 MH/s over 1123 s"
+15740,listed-on-a-run,1,high,1,S3,active,153,2.024,1186,between,1,28,12,12,12,0,1,0.34089,0.2788,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 28 blocks away, 12 within 100); of that run's other 12 block(s) within 100, 12 spent; implies 2.024 MH/s over 1186 s"
+15823,listed-on-a-run,1,high,1,S2,active,495,3.593,789,between,1,20,6,6,5,0,1,0.04054,0.029,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 20 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 5 spent; implies 3.593 MH/s over 789 s"
+17182,listed-on-a-run,1,high,1,S2,active,143,0.853,1078,between,1,31,10,10,10,0,0,0.00192,0.0018,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 31 blocks away, 10 within 100); of that run's other 10 block(s) within 100, 10 spent; implies 0.853 MH/s over 1078 s"
+17675,listed-on-a-run,1,high,1,S4,active,95,1.399,2638,between,1,2,9,9,9,0,0,0.00668,0.00608,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 2 blocks away, 9 within 100); of that run's other 9 block(s) within 100, 9 spent; implies 1.399 MH/s over 2638 s"
+17760,listed-on-a-run,1,high,1,S4,active,431,0.502,1320,between,1,56,5,5,5,0,0,0.00714,0.00574,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 56 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.502 MH/s over 1320 s"
+17898,listed-on-a-run,1,high,1,S2,active,73,1.902,1341,between,1,5,6,6,6,0,1,0.02235,0.01909,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 5 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 1.902 MH/s over 1341 s"
+19299,listed-on-a-run,1,med,1,S2,active,878,0.648,286,between,1,3,11,11,11,0,0,0.01387,0.00136,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 11 within 100); of that run's other 11 block(s) within 100, 11 spent; implies 0.648 MH/s over 286 s"
+19995,listed-on-a-run,1,high,1,S2,active,96,0.204,1415,between,1,54,5,5,5,0,0,0.03466,0.00416,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 54 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.204 MH/s over 1415 s"
+22832,listed-on-a-run,1,high,1,S2,active,253,0.968,2587,between,1,35,6,6,6,0,0,0.04843,0.00583,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 35 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 0.968 MH/s over 2587 s"
+22833,listed-on-a-run,1,high,1,S2,active,254,1.522,864,between,1,36,6,6,6,0,0,0.63924,0.16148,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 36 blocks away, 6 within 100); of that run's other 6 block(s) within 100, 6 spent; implies 1.522 MH/s over 864 s"
+23513,listed-on-a-run,1,high,1,S2,active,39,0.671,2214,between,1,8,18,18,18,0,0,0.00401,0.00046,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 8 blocks away, 18 within 100); of that run's other 18 block(s) within 100, 18 spent; implies 0.671 MH/s over 2214 s"
+23688,listed-on-a-run,1,high,1,S0,active,37,1.629,2351,between,1,7,9,9,9,0,0,0.06662,0.00797,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 7 blocks away, 9 within 100); of that run's other 9 block(s) within 100, 9 spent; implies 1.629 MH/s over 2351 s"
+23748,listed-on-a-run,1,med,1,S3,active,317,0.21,2340,between,1,9,5,5,5,0,0,0.00105,0.00012,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 9 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.21 MH/s over 2340 s"
+24434,listed-on-a-run,1,high,1,S2,active,561,0.295,3030,between,1,13,5,5,5,0,0,0.0063,0.00064,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 13 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.295 MH/s over 3030 s"
+25053,listed-on-a-run,1,borderline,1,S2,active,94,0.081,2179,between,1,27,10,10,10,1,0,0.01678,0.00205,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 27 blocks away, 10 within 100); of that run's other 10 block(s) within 100, 10 spent; implies 0.081 MH/s over 2179 s"
+25209,listed-on-a-run,1,high,1,S2,active,735,0.246,1711,between,1,5,7,7,7,0,0,0.01016,0.00085,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 5 blocks away, 7 within 100); of that run's other 7 block(s) within 100, 7 spent; implies 0.246 MH/s over 1711 s"
+26259,listed-on-a-run,1,high,1,S2,active,51,0.543,1125,between,1,14,2,2,2,0,0,0.00113,0.00017,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 14 blocks away, 2 within 100); of that run's other 2 block(s) within 100, 2 spent; implies 0.543 MH/s over 1125 s"
+26270,listed-on-a-run,1,high,1,S0,active,101,0.814,3577,between,1,72,5,5,5,0,0,0.00488,0.00071,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 72 blocks away, 5 within 100); of that run's other 5 block(s) within 100, 5 spent; implies 0.814 MH/s over 3577 s"
+27406,listed-on-a-run,1,high,1,S0,active,38,0.142,4436,between,1,16,4,4,4,0,0,0.00036,5e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 16 blocks away, 4 within 100); of that run's other 4 block(s) within 100, 4 spent; implies 0.142 MH/s over 4436 s"
+29566,listed-on-a-run,1,borderline,1,S2,active,77,0.289,467,between,1,1,7,7,7,1,0,0.00016,2e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 7 within 100); of that run's other 7 block(s) within 100, 7 spent; implies 0.289 MH/s over 467 s"
+30256,listed-on-a-run,1,high,1,S2,active,203,0.485,1325,between,1,11,14,14,14,0,0,0.00204,0.00027,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 11 blocks away, 14 within 100); of that run's other 14 block(s) within 100, 14 spent; implies 0.485 MH/s over 1325 s"
+39648,listed-on-a-run,1,high,1,S0,active,192,0.946,1002,between,1,23,2,2,2,0,0,0.00091,0.00013,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 23 blocks away, 2 within 100); of that run's other 2 block(s) within 100, 2 spent; implies 0.946 MH/s over 1002 s"
+26,listed-weak,1,high,0,S5,active,5,0.862,1804,between,0,,0,,,1,0,0.00314,0.00194,unspent,"off the counter; implies 0.862 MH/s over 1804 s; January 2009, where two counters overlap"
+27,listed-weak,1,high,0,S5,active,16,24.49,123,between,0,,0,,,1,1,0.13829,0.01609,unspent,"off the counter; implies 24.49 MH/s over 123 s; January 2009, where two counters overlap"
+28,listed-weak,1,,1,S4,active,9,0.078,30884,between,0,,0,,,1,0,0.00019,0.00012,unspent,"off the counter; implies 0.078 MH/s over 30884 s; January 2009, where two counters overlap"
+29,listed-weak,1,,1,S5,active,13,58.438,46,between,0,,0,,,1,0,0.05978,0.0064,unspent,"off the counter; implies 58.438 MH/s over 46 s; January 2009, where two counters overlap"
+77,listed-weak,1,,1,S3,active,14,0.511,630,between,1,1,1,,,1,0,0.04104,0.02455,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 1 blocks away, 1 within 100); implies 0.511 MH/s over 630 s; January 2009, where two counters overlap"
+79,listed-weak,1,,1,S5,active,3,0.301,9953,between,1,,0,,,1,0,0.17715,0.11239,unspent,"inside the counter; implies 0.301 MH/s over 9953 s; January 2009, where two counters overlap"
+178,listed-weak,1,high,1,S5,active,5,7.173,574,between,0,,0,,,1,1,0.39909,0.06355,unspent,"off the counter; implies 7.173 MH/s over 574 s; January 2009, where two counters overlap"
+184,listed-weak,1,,1,S4,active,2,0.191,887,edge,1,,0,,,1,0,0.02456,0.01519,unspent,"at a counter edge (a restart between its neighbors); implies 0.191 MH/s over 887 s; January 2009, where two counters overlap"
+188,listed-weak,1,high,0,S2,active,3,10.815,337,between,0,,0,,,1,1,0.14552,0.01706,unspent,"off the counter; implies 10.815 MH/s over 337 s; January 2009, where two counters overlap"
+189,listed-weak,1,high,0,S3,active,11,6.838,252,between,0,,0,,,1,1,0.36722,0.05598,unspent,"off the counter; implies 6.838 MH/s over 252 s; January 2009, where two counters overlap"
+190,listed-weak,1,high,0,S0,active,10,12.214,312,between,0,,0,,,1,1,0.14552,0.01706,unspent,"off the counter; implies 12.214 MH/s over 312 s; January 2009, where two counters overlap"
+2173,listed-weak,1,,1,S2,active,4,1.202,1206,edge,1,,0,,,1,0,0.17307,0.16306,unspent,at a counter edge (a restart between its neighbors); implies 1.202 MH/s over 1206 s
+2174,listed-weak,1,,1,S5,active,7,3.361,1125,edge,1,,0,,,1,1,0.48002,0.43394,unspent,at a counter edge (a restart between its neighbors); implies 3.361 MH/s over 1125 s
+2175,listed-weak,1,,1,S4,active,8,6.807,439,edge,1,,0,,,1,1,0.49734,0.43241,unspent,at a counter edge (a restart between its neighbors); implies 6.807 MH/s over 439 s
+2177,listed-weak,1,,1,S0,active,9,8.812,153,edge,1,,0,,,1,1,0.4977,0.43277,unspent,at a counter edge (a restart between its neighbors); implies 8.812 MH/s over 153 s
+2404,listed-weak,1,borderline,1,S0,active,14,0.007,1488,between,1,,0,,,1,0,0.00501,0.00489,unspent,inside the counter; implies 0.007 MH/s over 1488 s
+5173,listed-weak,1,,1,S0,active,9,0.953,994,edge,1,,0,,,1,0,0.0198,0.01951,unspent,at a counter edge (a restart between its neighbors); implies 0.953 MH/s over 994 s
+9786,listed-weak,1,borderline,1,S3,active,31,0.223,821,between,1,,0,,,1,0,0.12618,0.09891,unspent,inside the counter; implies 0.223 MH/s over 821 s
+11003,listed-weak,1,,1,S2,active,2599,0.443,1417,edge,1,,0,,,1,0,0.39355,0.38694,unspent,at a counter edge (a restart between its neighbors); implies 0.443 MH/s over 1417 s
+11004,listed-weak,1,,1,S0,active,2613,0.267,960,edge,1,,0,,,1,0,0.1012,0.0987,unspent,at a counter edge (a restart between its neighbors); implies 0.267 MH/s over 960 s
+15078,listed-weak,1,borderline,1,S5,active,29,0.179,1069,between,1,,0,,,1,0,0.02105,0.01976,unspent,inside the counter; implies 0.179 MH/s over 1069 s
+17335,listed-weak,1,,1,S3,active,1,0.617,1071,edge,1,,0,,,1,0,0.01101,0.01093,unspent,at a counter edge (a restart between its neighbors); implies 0.617 MH/s over 1071 s
+17674,listed-weak,1,borderline,1,S4,active,91,0.087,422,between,1,835,0,,,1,0,0.01555,0.01475,unspent,"inside the counter; nearest run-mate at a matching rate is 835 blocks away, beyond the 100 the run test counts; implies 0.087 MH/s over 422 s"
+19114,listed-weak,1,,1,S0,active,7,0.084,1050,between,1,,0,,,1,0,0.24484,0.03732,unspent,inside the counter; implies 0.084 MH/s over 1050 s
+19115,listed-weak,1,,1,S2,active,15,0.019,2535,between,1,,0,,,1,0,0.24484,0.03732,unspent,inside the counter; implies 0.019 MH/s over 2535 s
+23138,listed-weak,1,,1,S3,active,13,0.085,5041,edge,1,,0,,,1,0,0.07192,0.00946,unspent,at a counter edge (a restart between its neighbors); implies 0.085 MH/s over 5041 s
+23140,listed-weak,1,,1,S3,active,21,0.724,613,edge,1,,0,,,1,0,0.48282,0.09636,unspent,at a counter edge (a restart between its neighbors); implies 0.724 MH/s over 613 s
+23511,listed-weak,1,borderline,1,S3,active,13,0.943,553,between,1,3,1,,,1,0,0.00041,5e-05,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 3 blocks away, 1 within 100); implies 0.943 MH/s over 553 s"
+25988,listed-weak,1,,1,S2,active,665,0.306,2858,edge,1,,0,,,1,0,0.22684,0.04355,unspent,at a counter edge (a restart between its neighbors); implies 0.306 MH/s over 2858 s
+25990,listed-weak,1,,1,S0,active,676,0.156,2334,edge,1,635,0,,,1,0,0.22684,0.04355,unspent,"at a counter edge (a restart between its neighbors); nearest run-mate at a matching rate is 635 blocks away, beyond the 100 the run test counts; implies 0.156 MH/s over 2334 s"
+26595,listed-weak,1,,1,S2,active,5,0.338,2127,edge,1,,0,,,1,0,0.04547,0.00725,unspent,at a counter edge (a restart between its neighbors); implies 0.338 MH/s over 2127 s
+26822,listed-weak,1,borderline,1,S0,active,11,0.069,1431,between,1,,0,,,1,0,0.01242,0.00194,unspent,inside the counter; implies 0.069 MH/s over 1431 s
+27301,listed-weak,1,,1,S2,active,9,0.464,1601,edge,1,,0,,,1,0,0.0143,0.00225,unspent,at a counter edge (a restart between its neighbors); implies 0.464 MH/s over 1601 s
+27400,listed-weak,1,,1,S0,active,667,0.902,893,edge,1,,0,,,1,0,0.48367,0.12653,unspent,at a counter edge (a restart between its neighbors); implies 0.902 MH/s over 893 s
+27404,listed-weak,1,,1,S2,active,691,0.09,1127,edge,1,,0,,,1,0,0.33978,0.07372,unspent,at a counter edge (a restart between its neighbors); implies 0.09 MH/s over 1127 s
+27449,listed-weak,1,,1,S0,active,4,0.46,1978,edge,1,,0,,,1,0,0.0143,0.00225,unspent,at a counter edge (a restart between its neighbors); implies 0.46 MH/s over 1978 s
+28799,listed-weak,1,,0,S0,active,9,9.057,157,edge,0,,0,,,1,1,0.01544,0.00092,unspent,off the counter; implies 9.057 MH/s over 157 s
+29361,listed-weak,1,borderline,1,S0,active,52,0.157,1798,between,1,,0,,,1,0,0.05652,0.00906,unspent,inside the counter; implies 0.157 MH/s over 1798 s
+29570,listed-weak,1,borderline,1,S2,active,85,0.172,1005,between,1,,0,,,1,0,0.05081,0.00811,unspent,inside the counter; implies 0.172 MH/s over 1005 s
+29666,listed-weak,1,borderline,1,S0,active,14,0.449,286,edge,1,,0,,,1,0,0.01967,0.0031,unspent,at a counter edge (a restart between its neighbors); implies 0.449 MH/s over 286 s
+32576,listed-weak,1,borderline,1,S0,active,86,0.115,2576,between,1,,0,,,1,0,0.1257,0.02112,unspent,inside the counter; implies 0.115 MH/s over 2576 s
+40555,listed-weak,1,borderline,1,S0,active,3529,0.493,634,between,1,33,1,,,1,0,0.05128,0.01073,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 33 blocks away, 1 within 100); implies 0.493 MH/s over 634 s"
+45310,listed-weak,1,,1,S0,active,15,0.277,1490,edge,1,,0,,,1,0,0.00191,0.00051,unspent,at a counter edge (a restart between its neighbors); implies 0.277 MH/s over 1490 s
+46006,listed-weak,1,borderline,1,S2,active,797,0.136,213,between,1,,0,,,1,0,0.28617,0.09298,unspent,inside the counter; implies 0.136 MH/s over 213 s
+47674,listed-weak,1,borderline,1,S0,active,109,0.125,560,between,1,91,1,,,1,0,0.00105,0.00028,unspent,"inside the counter; on a stock run at a matching rate (nearest run-mate 91 blocks away, 1 within 100); implies 0.125 MH/s over 560 s"
+47751,listed-weak,1,borderline,1,S2,active,1010,0.683,376,between,1,670,0,,,1,0,0.40322,0.14718,unspent,"inside the counter; nearest run-mate at a matching rate is 670 blocks away, beyond the 100 the run test counts; implies 0.683 MH/s over 376 s"
+47762,listed-weak,1,borderline,1,S0,active,1222,0.151,651,between,1,1220,0,,,1,0,0.31275,0.10367,unspent,"inside the counter; nearest run-mate at a matching rate is 1220 blocks away, beyond the 100 the run test counts; implies 0.151 MH/s over 651 s"
+47772,listed-weak,1,borderline,1,S0,active,1346,0.186,1191,between,1,1344,0,,,1,0,0.30155,0.09911,unspent,"inside the counter; nearest run-mate at a matching rate is 1344 blocks away, beyond the 100 the run test counts; implies 0.186 MH/s over 1191 s"
+48219,listed-weak,1,,1,S2,active,988,0.324,1253,edge,1,78,1,,,1,0,0.00085,0.00023,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 78 blocks away, 1 within 100); implies 0.324 MH/s over 1253 s"
+49415,listed-weak,1,,0,S0,active,4,0.173,2563,edge,1,71,2,,,1,0,0.00059,0.00016,unspent,"at a counter edge (a restart between its neighbors); on a stock run at a matching rate (nearest run-mate 71 blocks away, 2 within 100); implies 0.173 MH/s over 2563 s"
+49423,listed-weak,1,med,0,S0,active,81,0.359,1657,edge,1,3233,0,,,1,0,0.00277,0.00074,unspent,"at a counter edge (a restart between its neighbors); nearest run-mate at a matching rate is 3233 blocks away, beyond the 100 the run test counts; implies 0.359 MH/s over 1657 s"
+50883,listed-weak,1,,1,S0,active,235,0.171,1043,between,1,203,0,,,1,0,0.09012,0.02555,unspent,"inside the counter; nearest run-mate at a matching rate is 203 blocks away, beyond the 100 the run test counts; implies 0.171 MH/s over 1043 s"
+50958,listed-weak,1,borderline,1,S2,active,1062,0.139,1167,between,1,,0,,,1,0,0.445,0.16396,unspent,inside the counter; implies 0.139 MH/s over 1167 s
+52230,listed-weak,1,,1,S2,active,216,0.812,96,between,1,206,0,,,1,0,0.08638,0.02454,unspent,"inside the counter; nearest run-mate at a matching rate is 206 blocks away, beyond the 100 the run test counts; implies 0.812 MH/s over 96 s"
+52690,listed-weak,1,borderline,1,S0,active,833,0.057,1335,between,1,287,0,,,1,0,0.27229,0.08757,unspent,"inside the counter; nearest run-mate at a matching rate is 287 blocks away, beyond the 100 the run test counts; implies 0.057 MH/s over 1335 s"
+52749,listed-weak,1,borderline,1,S2,active,2382,0.095,572,between,1,2329,0,,,1,0,0.27229,0.08757,unspent,"inside the counter; nearest run-mate at a matching rate is 2329 blocks away, beyond the 100 the run test counts; implies 0.095 MH/s over 572 s"
+53042,listed-weak,1,borderline,1,S0,active,1015,0.171,1477,between,1,,0,,,1,0,0.27229,0.08757,unspent,inside the counter; implies 0.171 MH/s over 1477 s
+53101,listed-weak,1,borderline,1,S2,active,2477,0.085,803,between,1,267,0,,,1,0,0.39925,0.13874,unspent,"inside the counter; nearest run-mate at a matching rate is 267 blocks away, beyond the 100 the run test counts; implies 0.085 MH/s over 803 s"
+53369,listed-weak,1,,1,S2,active,13,0.851,258,edge,1,219,0,,,1,0,0.00228,0.00061,unspent,"at a counter edge (a restart between its neighbors); nearest run-mate at a matching rate is 219 blocks away, beyond the 100 the run test counts; implies 0.851 MH/s over 258 s"
+164,unlisted-fast,0,,0,S2,active,8,1.563,430,edge,0,,0,,,,0,0.15122,0.03932,unspent,"off the counter; implies 1.563 MH/s over 430 s; January 2009, where two counters overlap"
+17782,unlisted-fast,0,,0,S3,active,36,1.655,91,between,0,,0,,,,0,3e-05,3e-05,unspent,off the counter; 4 run-mate(s) within 100 at a much lower rate (two counters crossing); implies 1.655 MH/s over 91 s
+174,unlisted-high,0,,0,S5,active,19,0.418,616,between,1,,0,,,,0,0.70407,0.5868,unspent,"inside the counter; implies 0.418 MH/s over 616 s; January 2009, where two counters overlap"
+53363,unlisted-high,0,,0,S2,active,2,20.972,9,edge,1,,0,,,,0,0.90541,0.59757,unspent,at a counter edge (a restart between its neighbors); implies 20.972 MH/s over 9 s

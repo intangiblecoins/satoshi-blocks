@@ -13,11 +13,13 @@ help to choose:
 
   COUNTER  the extra nonce sits where the pattern's counter allows: between the nearest agreed blocks on either side, or
            past an edge when the counter restarted between them. The chance rate is local: the share of the 400 nearest
-           "other" blocks on each side whose extra nonce would have been accepted by the same interval.
+           "other" blocks on each side whose extra nonce would have been accepted by the same interval. It is not read
+           where no agreed block is within 150 heights, nor inside the restart cluster (COUNTER_NOT_READ).
   RUN      a run-mate is a block on no list with the same start height (height minus extra nonce), which is how the
            stock client's counter looks. One process has one start height and one hash rate, so a run whose blocks never
            imply more than a third of this block's rate (floor 1 MH/s) cannot have produced it: that match is two
-           counters crossing and is not counted.
+           counters crossing and is not counted. The reading is binned together with the SIZE of the extra nonce
+           (20 or less, 21 to 100, over 100): a small extra nonce is what a client shows just after it starts.
   RATE     the nonce divided by the seconds since the parent block: the hash rate a client that starts every block at
            nonce zero would have needed. Pattern nonces are spread over the whole range, so most pattern blocks imply a
            rate no 2009 machine had. A block whose clock is not after its parent's gets its own bin.
@@ -25,7 +27,7 @@ help to choose:
 
 Each reading becomes a likelihood ratio (agreed over other) from counts in the block's own period. They multiply onto a
 prior taken from the lane densities: how many of the not-agreed blocks in an active lane must be pattern blocks for the
-lanes to be as full as they are. `score` is that product. `score_cautious` takes every reading that favors the pattern at
+lanes to be as full as they are. The prior is never taken below 1% or above 95%. `score` is that product. `score_cautious` takes every reading that favors the pattern at
 the upper bound of the other miners' rate, drops TXS, and uses the lower prior.
 
 A block whose nonce is outside every lane, or in a lane after it was retired, gets its readings but no score.
@@ -51,6 +53,12 @@ NEAR = 400                 # "other" blocks on each side that make the local cha
 FAR = 150                  # no agreed block this close on a side: the counter says nothing
 LANE_FRAC, OUT_FRAC = 2500 / 65536, 1 - 5 * 2500 / 65536
 SURE = 0.9                 # a cautious score at or above this joins the counter line for the second pass
+# Where the counter is NOT read. From block 26,794 to block 26,818 the pattern's counter starts again at least four times
+# (243 at block 26,793, then 19 at 26,796, 12 at 26,798, 14 at 26,815 and 6 at 26,819), so the two line blocks that
+# bracket this stretch say nothing about a block inside it. Block 26,819, the first block after the last restart, is read
+# as usual. (Until version 1.1 these blocks were scored as counter misses: issue #1, Eli Nagar.)
+COUNTER_NOT_READ = ((26_794, 26_818),)
+PRIOR_FLOOR, PRIOR_CAP = 0.01, 0.95                         # the prior is never taken below 1% or above 95%: see METHODOLOGY.md
 RATE_BINS = ("clock", "lt5.5", "lt6", "lt6.3", "lt6.6", "lt7", "lt7.5", "ge7.5")
 OUT_COLUMNS = ["height", "group", "period", "lane", "lane_status", "extranonce", "start_height", "interval_s",
                "implied_mhs", "counter", "counter_fit", "counter_chance", "counter_width", "run_mate", "run_mates_100",
@@ -135,6 +143,8 @@ def run(B, mine, gh, gb, wu, one_pass=False):
 
     def accept(h):
         """the extra-nonce intervals the counter allows at h, from the line blocks around it; None when they are too far"""
+        if any(a <= h <= b for a, b in COUNTER_NOT_READ):
+            return None, "cluster"
         k = 3 if h < 2_000 else 1                               # two counters ran side by side in January 2009
         prev, nxt = neighbors(h, k)
         prev = [p for p in prev if h - p <= FAR]
@@ -186,9 +196,11 @@ def run(B, mine, gh, gb, wu, one_pass=False):
     for h in out:
         m = sum(1 for ln, last in LANE_LAST.items() if h <= last)
         exp_other[era(h)] += m * LANE_FRAC / OUT_FRAC
-    prior = {e: min(0.95, max(0.01, 1 - exp_other[e] / n_act[e])) for e in n_act}
+    raw_prior = {e: 1 - exp_other[e] / n_act[e] for e in n_act}
     # the cautious prior: other miners' expected count two standard deviations high
-    prior_low = {e: min(0.95, max(0.01, 1 - (exp_other[e] + 2 * math.sqrt(exp_other[e])) / n_act[e])) for e in n_act}
+    raw_prior_low = {e: 1 - (exp_other[e] + 2 * math.sqrt(exp_other[e])) / n_act[e] for e in n_act}
+    prior = {e: min(PRIOR_CAP, max(PRIOR_FLOOR, v)) for e, v in raw_prior.items()}
+    prior_low = {e: min(PRIOR_CAP, max(PRIOR_FLOOR, v)) for e, v in raw_prior_low.items()}
 
     F, SC, SCC, T = {}, {}, {}, {}
 
@@ -249,11 +261,14 @@ def run(B, mine, gh, gb, wu, one_pass=False):
 
     build(core)
     pass1 = {h: (SC[h][1], SCC[h]) for h in SC}
-    sure = sorted(h for h in act if SCC[h] >= SURE)            # pass 2: these join the line the counter is read against
+    # pass 2: these join the line the counter is read against. A block inside the restart cluster never does: its own
+    # counter was not read, so it is not used to read anyone else's
+    sure = sorted(h for h in act if SCC[h] >= SURE and not any(a <= h <= b for a, b in COUNTER_NOT_READ))
     if not one_pass:
         build(coreset | set(sure))
     return dict(B=B, F=F, SC=SC, SCC=SCC, pass1=pass1, sure=sure, core=core, coreset=coreset, out=out, outset=set(out),
-                listed=listed, act=act, prior=prior, prior_low=prior_low, exp_other=exp_other, n_act=n_act, T=T,
+                listed=listed, act=act, prior=prior, prior_low=prior_low, raw_prior=raw_prior, raw_prior_low=raw_prior_low,
+                exp_other=exp_other, n_act=n_act, T=T,
                 line=list(state["line"]))
 
 
@@ -292,10 +307,21 @@ def report(R, spent=None):
       f"pass scored {SURE} or more (cautious)")
     p(f"agreed {len(core):,} | other (no list, outside every lane) {len(out):,} | not-agreed blocks in an active lane {len(act):,}")
     p("")
-    p("PERIODS. prior = the share of not-agreed active-lane blocks that the lane densities say are pattern blocks")
+    p("PERIODS. prior = the share of not-agreed active-lane blocks that the lane densities say are pattern blocks,")
+    p(f"         never taken below {PRIOR_FLOOR} or above {PRIOR_CAP} (\"as computed\" is the value before that floor)")
     for e, (a, b_) in enumerate(ERAS):
         p(f"  {e + 1}  blocks {a:>6,} to {b_:>6,}   not-agreed in an active lane {R['n_act'][e]:5d}   "
-          f"expected from other miners {R['exp_other'][e]:7.1f}   prior {R['prior'][e]:.3f}   cautious {min(R['prior'][e], R['prior_low'][e]):.3f}")
+          f"expected from other miners {R['exp_other'][e]:7.1f}   prior {R['prior'][e]:.3f} (as computed {R['raw_prior'][e]:+.3f})   "
+          f"cautious {min(R['prior'][e], R['prior_low'][e]):.3f} (as computed {R['raw_prior_low'][e]:+.3f})")
+    p("")
+    p("THE RUN READING is binned with the size of the extra nonce. For a block with NO run-mate, agreed's share over other's:")
+    for e in range(len(ERAS)):
+        pp, oo = T["mate"][e]
+
+        def ratio(v):
+            return ((pp[v] + 0.5) / (sum(pp.values()) + 4.5)) / ((oo[v] + 0.5) / (sum(oo.values()) + 4.5))
+        p(f"  {e + 1}  extra nonce 20 or less x{ratio(('none', 'en_le20')):.2f}   21 to 100 x{ratio(('none', 'en_le100')):.2f}   "
+          f"over 100 x{ratio(('none', 'en_gt100')):.2f}")
     p("")
     p("CALIBRATION. share of agreed / share of other, per period 1 to 5")
     names = {"counter fits (leave-one-out)": ("fit", lambda v: v[1] is True),

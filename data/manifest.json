@@ -1,34 +1,44 @@
 {
- "version": "1.0.0",
- "blocks": 22462,
+ "version": "1.1.0",
+ "blocks": 22484,
  "first_block": 1,
  "last_block": 54316,
- "total_btc": "1123102.49000000",
- "unspent": 22443,
- "unspent_btc": "1122152.49000000",
+ "total_btc": "1124202.49000000",
+ "unspent": 22465,
+ "unspent_btc": "1123252.49000000",
  "spent": 19,
- "agreed_with_all_three_lists": 22281,
- "weak": 58,
- "score_below_half": 421,
+ "agreed_with_all_three_lists": 22280,
+ "weak": 63,
+ "fast": 13303,
+ "on_run": 34,
+ "score_below_half": 425,
+ "speed_rule": {
+  "mhs": 1.8,
+  "seconds": 60,
+  "open_question_from_mhs": 1.5
+ },
  "basis": {
   "audit-2026-12-07": 526,
   "comparison-2026-12-30": 8,
   "cospend-2026-12-30": 1,
   "score-2026-12-30": 24,
-  "seed": 21901,
-  "seed-restored": 2
+  "seed": 21900,
+  "seed-restored": 6,
+  "speed-2026-12-30": 19
  },
  "open_questions": {
-  "candidate-both": 10,
-  "candidate-grogan": 33,
-  "candidate-wicked": 45,
-  "listed-weak": 58,
+  "candidate-both": 6,
+  "candidate-grogan": 20,
+  "candidate-wicked": 41,
+  "listed-on-a-run": 34,
+  "listed-weak": 59,
+  "unlisted-fast": 2,
   "unlisted-high": 2
  },
  "status_at": {
-  "tip_height": 982332,
-  "tip_hash": "0000000000000000000081a274308c03e1a5e5c2e91a360ce85c1bdeef0ce5c6",
-  "read_utc": "2026-12-30T17:23:55Z"
+  "tip_height": 982359,
+  "tip_hash": "0000000000000000000038e204b4d11226441a80f7e4957388d1c05854971b75",
+  "read_utc": "2026-12-30T21:14:51Z"
  },
  "sources": {
   "grogan": "github.com/jconorgrogan/satoshi-bitcoin-ledger at commit ebdaaf8 (2026-12-30), main list = HIGH + MED",
@@ -36,17 +46,17 @@
   "seed": "github.com/bensig/patoshi-addresses at commit 414637c, patoshi_pubkeys_COMPLETE.csv (21,953 blocks)"
  },
  "content_sha256": {
-  "data/satoshi_blocks.csv": "3803ceb904cfee06e1691b8e99dd5f9abf380ae7013e4d823a85afc8c64f3cd0",
-  "data/satoshi_pubkeys.txt": "b884aaa791fd15e88d313ab2d16535a56a07efe59da42cbd095a0f773ded2ad6",
-  "data/satoshi_addresses.txt": "47acc4134e47e0bf09b76acd5f59e811b7642126a80509c5e3629a0bf5ad7802",
-  "data/open_questions.csv": "a9dc431fbf09a6a54c8fd2e8d363aaed175393938b3e9a40b2382ea092f6d941",
+  "data/satoshi_blocks.csv": "d5d8d8424517550ed884ddd6e5157c8b87396c8f4023f27058e46e6c7be64218",
+  "data/satoshi_pubkeys.txt": "64e3a79ed0374125a7292378c11eff6d20ad00aa73f54a6035f865dee6121d86",
+  "data/satoshi_addresses.txt": "82d51e831840764bd6839d4f75fbc46722243b84214c08e733fc10e18231ca1c",
+  "data/open_questions.csv": "47a0cabff96cd48717d557b944520546a5100a2997bd053e1538faaba1cb1f45",
   "data/chain_0_55000.csv.gz": "273f1b0e0a5f518122804a9e06d9958c45c5dd1ac84ba5da89f7584732bc1374",
   "data/coinbase_status.csv.gz": "58ba998f39f3ab3ca4d130ec532b83f533a5d6ae70dd72ecd712daf279ad0121",
-  "data/scores_1_54316.csv.gz": "7680592acbbf708a9772665053ac0f8f013f22b1bdfc2b9a981816c65a4e7df7",
-  "data/score_report.txt": "ba2d88397378ee08852ddda6cbd42f3fd40c4acf1fc0130effbe3d4a43496797",
-  "data/tip.json": "4092d010f1ae153e5a33766853874ab9bef0f9f7631253d9203a7291632cb43e",
-  "inputs/list.csv": "66faa68af2e3e464a98474036b66d8555306735332dd2830d0b0f42ff3e0887b",
-  "inputs/changes.csv": "7cf9c32148c45edbf2f9605bc8e15e0cc96a32381878616507d3905c4350c7eb",
+  "data/scores_1_54316.csv.gz": "a30d3ef3bc3dc34fdebb22c76879730c850f31d81a5e9e05371ac62ed8bd8cd6",
+  "data/score_report.txt": "bf4a7db530a21f1bf56e6b7e57d4027cf22917f43ff6547c695a921dcedd45d7",
+  "data/tip.json": "693d5e1f1f74e2e6ee82554d515b2ab661fa04db842b1500aa636623a1baf4e8",
+  "inputs/list.csv": "07a2daf513463d244d7ef1942397481ae1a10a0afd699df4b76b1ab2f26d99e0",
+  "inputs/changes.csv": "0c566ef5eae4245c65cdf6055434a672f8fa1e3f3d54363c3c8c319d29d12f03",
   "inputs/calibration.csv": "460153366f6faeb5fe3d6e16ec730520bfe8a4f8baa3f0d5fb63abc5df8e8a23",
   "inputs/spends.csv": "8b6fe8f8764d31515a515dc638504cb03bed494d481de5e18d4cf662800cf621",
   "inputs/notes.csv": "214e8f6a88cd295cea4a744800cc9f2e4494594eb89ae8d282f643327824af41"

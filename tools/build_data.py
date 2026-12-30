@@ -3,7 +3,7 @@
 
     python3 tools/build_data.py            # run from the repository root; writes into data/
 
-Reads   inputs/list.csv           which blocks are on the list, how each got there, the weak flag
+Reads   inputs/list.csv           which blocks are on the list and how each got there
         inputs/calibration.csv    the three lists as read on 2026-12-30
         inputs/spends.csv         the spending transaction of each spent reward on the list
         inputs/notes.csv          hand-written chain facts added to an open question's note
@@ -27,18 +27,41 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import btc  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SOURCES = {
     "grogan": "github.com/jconorgrogan/satoshi-bitcoin-ledger at commit ebdaaf8 (2026-12-30), main list = HIGH + MED",
     "wicked": "wickedsmartbitcoin.com/patoshi_pattern, patoshi_blocks.csv generated 2026-12-30 04:20 UTC "
               "(sha256 d13761841d5a2dce0b3b19508c967d598fa3ff3716aafef73373d81981a6e02f), column patoshi_updated",
     "seed": "github.com/bensig/patoshi-addresses at commit 414637c, patoshi_pubkeys_COMPLETE.csv (21,953 blocks)",
 }
+# THE SPEED RULE (version 1.1, from Eli Nagar's issue #1): a block whose nonce is in an active lane and that implies
+# SPEED_MHS or more over at least SPEED_SECS seconds is on the list. A block on no list that reaches OPEN_SPEED_MHS over
+# the same time is listed as an open question.
+SPEED_MHS, SPEED_SECS, OPEN_SPEED_MHS = 1.8, 60, 1.5
 LIST_COLUMNS = ["height", "time_utc", "block_hash", "coinbase_txid", "vout", "value_btc", "pubkey", "address", "nonce",
                 "extranonce", "lane", "implied_mhs", "score", "score_cautious", "agreed", "grogan", "wicked", "basis",
-                "weak", "status", "spent_height", "spent_txid"]
+                "weak", "fast", "on_run", "status", "spent_height", "spent_txid"]
 OPEN_COLUMNS = ["height", "question", "on_list", "grogan", "wicked", "lane", "lane_status", "extranonce", "implied_mhs",
-                "counter", "counter_fit", "run_mate", "run_mates_100", "score", "score_cautious", "status", "note"]
+                "interval_s", "counter", "counter_fit", "run_mate", "run_mates_100", "run_others_100", "run_others_spent",
+                "weak", "fast", "score", "score_cautious", "status", "note"]
+
+
+def is_fast(nonce, interval_s, lane_status, mhs=SPEED_MHS):
+    """The speed rule, in whole numbers: nonce / seconds since the parent >= mhs million, over at least a minute, in a
+    lane the pattern was still using"""
+    return lane_status == "active" and int(interval_s) >= SPEED_SECS and int(nonce) * 10 >= int(round(mhs * 10)) * 1_000_000 * int(interval_s)
+
+
+def is_weak(s):
+    """not on all three lists, and a score below one half"""
+    return s["group"] != "agreed" and s["score"] != "" and float(s["score"]) < 0.5
+
+
+def is_on_run(s):
+    """THE RUN RULE's trigger: the block shares its start height with three or more unlisted blocks within 100 at a
+    matching rate, or with two or more of which the nearest is within 25"""
+    n, near = int(s["run_mates_100"]), s["run_mate"]
+    return n >= 3 or (near != "" and int(near) <= 25 and n >= 2)
 
 
 def D(*parts):
@@ -74,14 +97,17 @@ def write_text(path, text):
     os.replace(tmp, path)
 
 
-def note_for(r, on_list):
-    """one plain line on why a block is an open question, from its readings"""
+def note_for(r, others=None):
+    """one plain line on why a block is an open question, from its readings. others = (how many of its run's other blocks
+    lie within 100, how many of those were spent) for a block on a run"""
     if r["lane_status"] == "outside":
         return "nonce outside every lane: not scored"
     if r["lane_status"] == "retired":
         return f"nonce in lane {r['lane']} after it was retired: not scored"
     why = []
-    if r["counter"] == "far":
+    if r["counter"] == "cluster":
+        why.append("inside the restart cluster (blocks 26,794 to 26,818), where the counter is not read")
+    elif r["counter"] == "far":
         why.append("no agreed block within 150 heights, so the counter says nothing")
     elif r["counter_fit"] == "0":
         why.append("off the counter")
@@ -95,14 +121,14 @@ def note_for(r, on_list):
         why.append(f"nearest run-mate at a matching rate is {r['run_mate']} blocks away, beyond the 100 the run test counts")
     elif int(r["run_mates_100_any_rate"]) > 0:
         why.append(f"{r['run_mates_100_any_rate']} run-mate(s) within 100 at a much lower rate (two counters crossing)")
+    if others is not None and others[0]:
+        why.append(f"of that run's other {others[0]} block(s) within 100, {others[1]} spent")
     if r["implied_mhs"] == "":
         why.append("clock not after its parent's")
     else:
-        why.append(f"implies {r['implied_mhs']} MH/s")
+        why.append(f"implies {r['implied_mhs']} MH/s over {r['interval_s']} s")
     if int(r["height"]) < 2000:
         why.append("January 2009, where two counters overlap")
-    if 26_798 <= int(r["height"]) <= 26_819:
-        why.append("inside the cluster of three restarts at blocks 26,798 to 26,819, where the counter test does not apply")
     return "; ".join(why)
 
 
@@ -118,6 +144,16 @@ def assemble():
     notes = {int(r["height"]): r["note"] for r in read(D("inputs", "notes.csv"))}
     with open(D("data", "tip.json")) as f:
         tip = json.load(f)
+    fast = {h: is_fast(chain[h]["nonce"], s["interval_s"], s["lane_status"]) for h, s in scores.items()}
+    by_start = {}
+    for h, s in scores.items():
+        if h not in cal:                                     # a block on no list: the only kind that counts as a run-mate
+            by_start.setdefault(s["start_height"], []).append(h)
+
+    def run_others(h):
+        """(the run's other blocks within 100 heights, at any rate; how many of them were spent)"""
+        m = [x for x in by_start.get(scores[h]["start_height"], ()) if x != h and abs(x - h) <= 100]
+        return len(m), sum(1 for x in m if not status[x])
 
     # ── the list ────────────────────────────────────────────────────────────────────────────────────────────────────────
     rows, total = [], 0
@@ -130,16 +166,18 @@ def assemble():
         unspent = status[h]
         if unspent == (h in spends):
             raise SystemExit(f"block {h}: inputs/spends.csv and the node's answer disagree")
+        if is_on_run(s) and run_others(h)[1] == 0:
+            raise SystemExit(f"block {h}: on the list, on another miner's run, and none of that run's other blocks was spent")
         sp = spends.get(h, {})
         total += int(c["value_sat"])
         rows.append([h, utc(c["time"]), c["hash"], c["coinbase_txid"], 0, btc_amount(int(c["value_sat"])), c["pubkey"],
                      c["address"], c["nonce"], c["extranonce"], s["lane"], s["implied_mhs"], s["score"], s["score_cautious"],
-                     int(s["group"] == "agreed"), k.get("grogan", ""), k.get("wicked", "0"), lst[h]["basis"], lst[h]["weak"],
-                     "unspent" if unspent else "spent", sp.get("spent_height", ""), sp.get("spent_txid", "")])
-    weak = {h for h, r in lst.items() if r["weak"] == "1"}
-    low = {h for h in lst if scores[h]["group"] != "agreed" and float(scores[h]["score"]) < 0.5}
-    if weak != low:
-        raise SystemExit(f"the weak flags are not the not-agreed rows scoring below 0.5: {sorted(weak ^ low)[:10]}")
+                     int(s["group"] == "agreed"), k.get("grogan", ""), k.get("wicked", "0"), lst[h]["basis"], int(is_weak(s)),
+                     int(fast[h]), int(is_on_run(s)), "unspent" if unspent else "spent", sp.get("spent_height", ""),
+                     sp.get("spent_txid", "")])
+    missing = sorted(h for h, f in fast.items() if f and h not in lst)
+    if missing:
+        raise SystemExit(f"the speed rule names blocks that are not on the list: {missing[:10]}")
 
     # ── the open questions ──────────────────────────────────────────────────────────────────────────────────────────────
     gmain = {h for h, r in cal.items() if r["grogan"] in ("high", "med")}
@@ -148,19 +186,30 @@ def assemble():
 
     def q(h, question):
         s, k = scores[h], cal.get(h, {})
+        others = run_others(h) if is_on_run(s) else (0, 0)
         oq.append([h, question, int(h in lst), k.get("grogan", ""), k.get("wicked", "0"), s["lane"], s["lane_status"],
-                   s["extranonce"], s["implied_mhs"], s["counter"], s["counter_fit"], s["run_mate"], s["run_mates_100"],
-                   s["score"], s["score_cautious"], "unspent" if status[h] else "spent",
-                   note_for(s, h in lst) + ("; " + notes[h] if h in notes else "")])
+                   s["extranonce"], s["implied_mhs"], s["interval_s"], s["counter"], s["counter_fit"], s["run_mate"],
+                   s["run_mates_100"], others[0] if is_on_run(s) else "", others[1] if is_on_run(s) else "",
+                   int(is_weak(s)) if h in lst else "", int(fast[h]), s["score"], s["score_cautious"],
+                   "unspent" if status[h] else "spent",
+                   note_for(s, others if is_on_run(s) else None) + ("; " + notes[h] if h in notes else "")])
 
-    for h in sorted(weak):
-        q(h, "listed-weak")
+    for h in sorted(lst):
+        s = scores[h]
+        if is_on_run(s):
+            q(h, "listed-on-a-run")
+        elif is_weak(s):
+            q(h, "listed-weak")
     for h in sorted((gmain | wick) - set(lst)):
         both = h in gmain and h in wick
         q(h, "candidate-both" if both else "candidate-grogan" if h in gmain else "candidate-wicked")
     for h in sorted(scores):
         s = scores[h]
-        if h not in lst and h not in gmain and h not in wick and s["score_cautious"] != "" and float(s["score_cautious"]) >= 0.5:
+        if h in lst or h in gmain or h in wick:
+            continue
+        if is_fast(chain[h]["nonce"], s["interval_s"], s["lane_status"], OPEN_SPEED_MHS):
+            q(h, "unlisted-fast")
+        elif s["score_cautious"] != "" and float(s["score_cautious"]) >= 0.5:
             q(h, "unlisted-high")
     oq.sort(key=lambda r: (r[1], r[0]))
     stray = set(notes) - {r[0] for r in oq}
@@ -168,11 +217,12 @@ def assemble():
         raise SystemExit(f"inputs/notes.csv has a note for a block that is not an open question: {sorted(stray)}")
 
     # ── the manifest, without the file hashes ───────────────────────────────────────────────────────────────────────────
-    n_unspent = sum(1 for r in rows if r[19] == "unspent")
-    unspent_sat = sum(int(chain[r[0]]["value_sat"]) for r in rows if r[19] == "unspent")
+    col = {c: i for i, c in enumerate(LIST_COLUMNS)}
+    n_unspent = sum(1 for r in rows if r[col["status"]] == "unspent")
+    unspent_sat = sum(int(chain[r[0]]["value_sat"]) for r in rows if r[col["status"]] == "unspent")
     basis = {}
     for r in rows:
-        basis[r[17]] = basis.get(r[17], 0) + 1
+        basis[r[col["basis"]]] = basis.get(r[col["basis"]], 0) + 1
     questions = {}
     for r in oq:
         questions[r[1]] = questions.get(r[1], 0) + 1
@@ -181,8 +231,10 @@ def assemble():
         "blocks": len(rows), "first_block": rows[0][0], "last_block": rows[-1][0],
         "total_btc": btc_amount(total), "unspent": n_unspent, "unspent_btc": btc_amount(unspent_sat),
         "spent": len(rows) - n_unspent,
-        "agreed_with_all_three_lists": sum(r[14] for r in rows), "weak": len(weak),
-        "score_below_half": sum(1 for r in rows if float(r[12]) < 0.5),
+        "agreed_with_all_three_lists": sum(r[col["agreed"]] for r in rows), "weak": sum(r[col["weak"]] for r in rows),
+        "fast": sum(r[col["fast"]] for r in rows), "on_run": sum(r[col["on_run"]] for r in rows),
+        "score_below_half": sum(1 for r in rows if float(r[col["score"]]) < 0.5),
+        "speed_rule": {"mhs": SPEED_MHS, "seconds": SPEED_SECS, "open_question_from_mhs": OPEN_SPEED_MHS},
         "basis": dict(sorted(basis.items())), "open_questions": dict(sorted(questions.items())),
         "status_at": tip, "sources": SOURCES,
     }

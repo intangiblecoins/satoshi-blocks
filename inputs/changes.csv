@@ -614,3 +614,27 @@ date,height,action,rule,detail
 2026-12-30,29566,removed,stock run,"7 run-mates within 100 blocks at a matching hash rate (start height 29,489; this block implies 0.289 MH/s)"
 2026-12-30,170,added,score,cautious score 0.980 (0.9 or more); on Wicked's list; the test of earlier that day had read only the blocks on Conor Grogan's list
 2026-12-30,14450,added,co-spend,"spent at block 56,173 in one transaction (499d0f5d452891ebe18a8c23cc0a554459a0ba3341ef021f3fae15926a977ffd) of 10 inputs, the other nine all rewards on the list (blocks 1,760 / 3,479 / 9,443 / 9,925 / 10,645 / 15,817 / 19,093 / 23,014 / 28,593); on Conor Grogan's main list and Wicked's"
+2026-12-30,3725,removed,run,"3 run-mates within 100 blocks at a matching hash rate (start height 3,679; this block implies 0.145 MH/s), and all 3 of that run's other blocks are unspent like it"
+2026-12-30,1921,restored,run,removed on 2026-12-30 for sitting on another miner's run (3 run-mates within 100 blocks at a matching rate); put back because all 3 of that run's other blocks within 100 were spent and this one never was
+2026-12-30,13812,restored,run,removed on 2026-12-30 for sitting on another miner's run (5 run-mates within 100 blocks at a matching rate); put back because all 5 of that run's other blocks within 100 were spent and this one never was
+2026-12-30,25053,restored,run,removed on 2026-12-30 for sitting on another miner's run (10 run-mates within 100 blocks at a matching rate); put back because all 10 of that run's other blocks within 100 were spent and this one never was
+2026-12-30,29566,restored,run,removed on 2026-12-30 for sitting on another miner's run (7 run-mates within 100 blocks at a matching rate); put back because all 7 of that run's other blocks within 100 were spent and this one never was
+2026-12-30,178,added,speed,"nonce in lane S5, implies 7.173 MH/s over 574 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
+2026-12-30,188,added,speed,"nonce in lane S2, implies 10.815 MH/s over 337 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,189,added,speed,"nonce in lane S3, implies 6.838 MH/s over 252 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,190,added,speed,"nonce in lane S0, implies 12.214 MH/s over 312 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,25673,added,speed,"nonce in lane S2, implies 11.822 MH/s over 163 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
+2026-12-30,25735,added,speed,"nonce in lane S3, implies 17.826 MH/s over 82 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,25817,added,speed,"nonce in lane S2, implies 2.029 MH/s over 1490 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,25823,added,speed,"nonce in lane S0, implies 3.54 MH/s over 924 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,26335,added,speed,"nonce in lane S2, implies 6.791 MH/s over 626 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,26796,added,speed,"nonce in lane S0, implies 3.355 MH/s over 924 seconds since its parent; unspent; on no other list"
+2026-12-30,26815,added,speed,"nonce in lane S2, implies 20.73 MH/s over 135 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,26817,added,speed,"nonce in lane S0, implies 1.881 MH/s over 1266 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,26881,added,speed,"nonce in lane S2, implies 3.885 MH/s over 998 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
+2026-12-30,37782,added,speed,"nonce in lane S0, implies 2.402 MH/s over 782 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,37783,added,speed,"nonce in lane S0, implies 1.846 MH/s over 948 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,37793,added,speed,"nonce in lane S2, implies 10.146 MH/s over 349 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-30,48308,added,speed,"nonce in lane S2, implies 5.586 MH/s over 378 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
+2026-12-30,50878,added,speed,"nonce in lane S0, implies 15.288 MH/s over 255 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
+2026-12-30,51479,added,speed,"nonce in lane S0, implies 5.089 MH/s over 244 seconds since its parent; unspent; on Conor Grogan's main list"

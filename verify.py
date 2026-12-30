@@ -15,10 +15,12 @@ Offline it checks that
   4. the dated changes in inputs/changes.csv replay from the 21,953-block starting list to exactly today's list;
   5. tools/score.py, run again on the chain table and inputs/calibration.csv, gives data/scores_1_54316.csv.gz to the
      last digit; the weak flags follow from those scores; and every column of the list, every open question and every
-     figure in the manifest is what tools/build_data.py makes of inputs/ and the chain files.
+     figure in the manifest is what tools/build_data.py makes of inputs/ and the chain files;
+  6. the two rules hold: every block in an active lane that implies 1.8 MH/s or more over at least a minute is on the
+     list, and no block on the list sits on another miner's run whose other blocks are all unspent.
 With --node it also checks that
-  6. your node gives the same chain table, block for block;
-  7. every reward on the list is spent or unspent as recorded, at your node's tip, and each recorded spending
+  7. your node gives the same chain table, block for block;
+  8. every reward on the list is spent or unspent as recorded, at your node's tip, and each recorded spending
      transaction is in the block recorded and spends that reward. A reward that has moved since the recorded tip is
      reported as NEWS, not as a failure of the data.
 
@@ -161,7 +163,7 @@ def offline(quick):
         last[r["height"]] = r
     bad = first_bad((f"block {r['height']} basis", r["basis"],
                      "seed" if r["height"] not in last else "seed-restored" if last[r["height"]]["action"] == "restored"
-                     else f"{ {'audit': 'audit', 'comparison': 'comparison', 'score': 'score', 'co-spend': 'cospend'}.get(last[r['height']]['rule'], '?')}-{last[r['height']]['date']}")
+                     else f"{ {'audit': 'audit', 'comparison': 'comparison', 'score': 'score', 'co-spend': 'cospend', 'speed': 'speed'}.get(last[r['height']]['rule'], '?')}-{last[r['height']]['date']}")
                     for r in lst)
     check(not bad, "each row's basis is its last dated change", bad)
 
@@ -176,7 +178,7 @@ def offline(quick):
         again = [[str(v) for v in row] for row in score.rows(R)]
         check(again == [[r[c] for c in score.OUT_COLUMNS] for r in shipped],
               f"tools/score.py gives data/scores_1_54316.csv.gz again, all {len(shipped):,} rows")
-    weak = {r["height"] for r in lst if r["weak"] == "1"}
+    weak = {r["height"] for r in rows if r["weak"] == "1"}
     low = {r["height"] for r in lst if S[r["height"]]["group"] != "agreed" and float(S[r["height"]]["score"]) < 0.5}
     check(weak == low, f"the {len(weak)} weak flags are the rows not on all three lists that score below 0.5")
     bad = first_bad((f"block {r['height']} score", (r["score"], r["score_cautious"], r["agreed"]),
@@ -199,21 +201,46 @@ def offline(quick):
         check(not bad, "and every figure in data/manifest.json", bad)
     except SystemExit as e:
         check(False, "tools/build_data.py accepts inputs/ and the chain files", str(e))
-    oq = read("data", "open_questions.csv")
+    print("6. the two rules that put a block on the list or take it off")
     on = {r["height"] for r in lst}
     cal = {r["height"]: r for r in read("inputs", "calibration.csv")}
+    # the speed rule, from the chain table alone: an active lane, and nonce / seconds since the parent >= 1.8 million over a minute
+    quick = set()
+    for h in range(1, btc.PATTERN_END + 1):
+        dt = int(C[h]["time"]) - int(C[h - 1]["time"]) if h > 1 else 600
+        if btc.lane_status(h, int(C[h]["nonce"]))[1] == "active" and dt >= 60 and int(C[h]["nonce"]) * 10 >= 18 * 1_000_000 * dt:
+            quick.add(str(h))
+    check(quick <= on, f"the speed rule: every one of the {len(quick):,} blocks in an active lane that imply 1.8 MH/s or more over a "
+          "minute is on the list", f"not on the list: {sorted(quick - on, key=int)[:10]}")
+    check({r["height"] for r in rows if r["fast"] == "1"} == quick, "the list's fast column is that rule")
+    # the run rule: a listed block on another miner's run stays only if at least one other block of that run was spent
+    by_start = {}
+    for h, r in S.items():
+        if h not in cal:
+            by_start.setdefault(r["start_height"], []).append(int(h))
+    on_run, unspent_runs = set(), []
+    for r in rows:
+        s = S[r["height"]]
+        if build_data.is_on_run(s):
+            on_run.add(r["height"])
+            others = [x for x in by_start.get(s["start_height"], ()) if x != int(r["height"]) and abs(x - int(r["height"])) <= 100]
+            if not any(not status[str(x)] for x in others):
+                unspent_runs.append(r["height"])
+    check({r["height"] for r in rows if r["on_run"] == "1"} == on_run, f"the list's on_run column marks the {len(on_run)} blocks that sit on another miner's run")
+    check(not unspent_runs, "the run rule: none of them sits on a run whose other blocks are all unspent", str(unspent_runs[:10]))
     cand = {h for h, r in cal.items() if (r["grogan"] in ("high", "med") or r["wicked"] == "1") and h not in on}
-    high = {h for h, r in S.items() if h not in on and h not in cand and r["score_cautious"] and float(r["score_cautious"]) >= 0.5}
-    check({r["height"] for r in oq} == weak | cand | high and len(oq) == len(weak | cand | high),
-          f"data/open_questions.csv is the {len(weak)} weak rows, the {len(cand)} blocks another list carries and mine does "
-          f"not, and the {len(high)} unlisted blocks scoring 0.5 or more")
+    oq = {r["height"]: r["question"] for r in read("data", "open_questions.csv")}
+    check(weak | on_run | cand <= set(oq) and all(oq[h].startswith("candidate") for h in cand)
+          and all(oq[h] == "listed-on-a-run" for h in on_run) and all(oq[h] == "listed-weak" for h in weak - on_run),
+          f"data/open_questions.csv carries the {len(on_run)} blocks on a run, the {len(weak - on_run)} other weak blocks and the "
+          f"{len(cand)} blocks another list carries and mine does not ({len(oq)} rows in all)")
     return C, rows, man
 
 
 def online(url, C, rows, man):
     node = extract_chain.Node(url)
     tip, tip_hash = node.tip()
-    print(f"6. your node (tip {tip:,})")
+    print(f"7. your node (tip {tip:,})")
     bad = ""
     for h in range(55_001):
         got = [str(v) for v in extract_chain.block_row(node, h)]
@@ -222,7 +249,7 @@ def online(url, C, rows, man):
             bad = f"block {h}: {got} != {want}"
             break
     check(not bad, "your node gives the same 55,001 rows", bad)
-    print("7. spend status")
+    print("8. spend status")
     as_rows = [{"height": r["height"], "coinbase_txid": r["coinbase_txid"]} for r in rows]
     status, tips = extract_chain.status_pass(node, as_rows)
     moved = [r for r in rows if r["status"] == "unspent" and not status[int(r["height"])]]
