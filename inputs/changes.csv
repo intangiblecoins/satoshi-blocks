@@ -1,0 +1,616 @@
+date,height,action,rule,detail
+2026-12-04,24504,removed,co-spend,"spent at block 69,345 in one transaction (66829539576d0b3b9180aa882622675760c23e5ba7f862dcb38dba034993636d) with 39 rewards of other miners, 2 of them from its own extra-nonce run (start height 23,593)"
+2026-12-04,34813,removed,co-spend,"spent at block 498,031 in one transaction (2efb698e61a9d9958b913d8e9c829874bfa8e67d25182f9c3580f5170e2463a7) with 79 rewards of other miners, 13 of them from its own extra-nonce run (start height 34,677)"
+2026-12-04,35573,removed,co-spend,"spent at block 492,919 in one transaction (907bc01510f15727d4db00a188309c0bb7cf47dd76dac1b2f8624eb2ef4f7d75) with 58 rewards of other miners, 11 of them from its own extra-nonce run (start height 35,234)"
+2026-12-04,35599,removed,co-spend,"spent at block 492,919 in one transaction (907bc01510f15727d4db00a188309c0bb7cf47dd76dac1b2f8624eb2ef4f7d75) with 58 rewards of other miners, 11 of them from its own extra-nonce run (start height 35,234)"
+2026-12-05,30150,removed,stock run,"extra nonce 93 is exactly on a stock-client run that started at block 30,057 (9 other blocks on it) and is off the pattern's counter (27 at block 30,152)"
+2026-12-05,30169,removed,stock run,"extra nonce 113 is exactly on a stock-client run that started at block 30,056 (19 other blocks on it) and is off the pattern's counter (55 at block 30,177)"
+2026-12-05,30178,removed,spend,"the reward moved at block 978,871 (31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140); extra nonce 123 is exactly on a stock-client run that started at block 30,055 (42 other blocks on it) and is off the pattern's counter, which restarted at block 30,129"
+2026-12-07,166,removed,audit,run-mate 2 blocks away
+2026-12-07,2577,removed,audit,"run-mate 2 blocks away; spent at block 128,196"
+2026-12-07,3743,removed,audit,off the counter; run-mate 4 blocks away
+2026-12-07,18037,removed,audit,"off the counter; same start height as disputed block 18,042"
+2026-12-07,18042,removed,audit,"same start height as disputed block 18,037"
+2026-12-07,25032,removed,audit,off the counter; run-mate 2 blocks away
+2026-12-07,25648,removed,audit,"run-mate 3 blocks away; same start height as disputed block 25,660"
+2026-12-07,25660,removed,audit,"run-mate 9 blocks away; same start height as disputed block 25,648"
+2026-12-07,25676,removed,audit,"off the counter; run-mate 2 blocks away; same start height as disputed block 25,660"
+2026-12-07,25716,removed,audit,off the counter; run-mate 4 blocks away
+2026-12-07,29554,removed,audit,off the counter; run-mate 1 blocks away
+2026-12-07,30129,removed,audit,run-mate 2 blocks away
+2026-12-07,37738,removed,audit,run-mate 1 blocks away
+2026-12-07,37764,removed,audit,"spent at block 270,395"
+2026-12-07,37808,removed,audit,"spent at block 480,180"
+2026-12-07,39647,removed,audit,"spent at block 467,891"
+2026-12-07,43507,removed,audit,off the counter
+2026-12-07,44133,removed,audit,off the counter
+2026-12-07,44838,removed,audit,"off the counter; spent at block 479,599"
+2026-12-07,46776,removed,audit,off the counter; run-mate 3 blocks away
+2026-12-07,46844,removed,audit,"off the counter; spent at block 446,626"
+2026-12-07,48252,removed,audit,run-mate 7 blocks away
+2026-12-07,48277,removed,audit,"run-mate 2 blocks away; spent at block 445,315"
+2026-12-07,48294,removed,audit,run-mate 11 blocks away
+2026-12-07,49443,removed,audit,off the counter
+2026-12-07,49957,removed,audit,run-mate 10 blocks away
+2026-12-07,49958,removed,audit,"spent at block 415,954"
+2026-12-07,1,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,28,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,29,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,176,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,192,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,194,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,195,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2132,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2133,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2134,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2135,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2137,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2138,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2139,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,2141,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,3358,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,3744,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,3745,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,3827,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,4304,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,4306,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,8649,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,14442,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,14444,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,16012,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,16013,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,17335,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,18039,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,18040,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,18041,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,22527,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,22792,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,22793,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25033,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25035,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25036,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25039,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25040,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25044,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25048,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25050,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25654,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25655,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25658,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25667,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25677,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25679,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25681,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25686,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25688,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25692,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25694,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25697,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25704,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25708,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25711,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25714,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25724,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25730,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,25732,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26595,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26601,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26662,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26667,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26671,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26677,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26680,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26683,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26819,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26822,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26823,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26828,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26834,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26840,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26872,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26873,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26879,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26884,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26886,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26889,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26890,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26893,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26894,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26898,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26899,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26900,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26902,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26906,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,26909,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,27301,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,27302,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,27475,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,27476,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,27477,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,27478,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,28803,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,28804,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,29556,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,29558,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,29562,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30152,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30156,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30162,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30166,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30181,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30189,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30196,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30198,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30211,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,34815,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,35551,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,35578,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,35580,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,35590,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,35601,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,35608,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,39713,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,39720,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,42759,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,43500,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,43508,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44137,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44144,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44150,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44163,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44181,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44184,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44190,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44194,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44201,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44210,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44252,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44261,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44269,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44844,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44928,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44931,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,44934,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,45908,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,45909,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,45914,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,45940,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,46748,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,46755,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,46845,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48318,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48332,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48337,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48426,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48429,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48857,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48865,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48879,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48883,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48894,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,48902,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49445,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49504,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49512,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49523,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49528,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49534,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,49546,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50882,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50883,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50906,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50914,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50923,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50935,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50950,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50958,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50970,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50977,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50988,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,50992,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51007,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51018,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51024,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51034,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51040,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51051,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51064,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51078,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51089,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51102,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51112,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51117,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51125,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51132,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51144,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51156,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51170,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51172,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51179,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51186,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51197,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51205,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51216,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51226,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51231,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51237,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51248,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51257,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51275,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51295,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51298,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51300,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51303,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51323,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51334,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51346,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51354,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51360,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51374,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51386,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51408,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51418,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51422,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51440,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51444,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51451,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51462,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51484,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51492,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51522,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51544,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51558,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51563,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51576,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51583,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51610,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51626,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51639,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51650,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51664,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51673,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51691,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51700,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51710,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51715,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51720,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51728,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51730,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51737,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51746,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51753,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51757,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51763,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51770,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51793,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51795,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51801,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51809,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51817,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51820,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51830,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51837,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51845,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51858,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51873,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51893,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51900,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51911,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51927,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51938,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51944,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51964,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51977,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51989,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,51997,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52002,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52013,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52028,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52038,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52044,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52048,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52055,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52063,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52075,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52082,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52096,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52107,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52110,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52117,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52126,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52140,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52148,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52150,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52161,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52171,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52185,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52203,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52220,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52230,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52252,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52262,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52278,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52294,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52297,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52306,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52313,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52325,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52339,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52343,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52356,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52367,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52377,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52380,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52391,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52408,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52418,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52431,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52441,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52451,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52457,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52461,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52476,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52482,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52494,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52513,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52526,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52531,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52535,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52540,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52544,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52550,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52551,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52564,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52577,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52581,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52590,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52593,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52596,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52607,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52614,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52628,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52635,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52648,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52662,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52668,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52673,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52679,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52689,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52690,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52705,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52710,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52719,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52726,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52732,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52749,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52761,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52767,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52773,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52775,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52781,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52791,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52796,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52808,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52809,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52820,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52826,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52833,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52841,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52844,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52861,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52870,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52878,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52891,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52905,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52914,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52920,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52927,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52936,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52945,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52955,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52961,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52967,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52973,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52979,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52991,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,52994,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53011,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53020,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53036,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53042,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53056,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53065,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53074,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53083,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53091,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53101,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53111,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53117,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53126,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53133,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53140,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53150,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53161,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53171,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53181,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53186,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53191,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53200,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53205,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53209,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53216,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53224,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53238,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53248,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53257,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53273,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53281,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53292,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53299,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53302,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53312,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53318,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53329,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53339,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53369,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53378,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53387,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53398,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53409,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53418,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53433,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53438,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53443,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53450,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53462,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53470,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53484,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53488,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53495,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53501,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53505,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53509,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53521,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53534,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53538,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53548,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53553,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53569,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53578,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53593,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53600,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53605,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53615,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53617,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53621,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53631,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53636,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53639,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53654,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53657,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53660,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53663,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53676,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53688,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53706,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53718,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53730,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53733,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53740,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53749,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53759,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53766,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53779,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53786,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53802,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53804,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53809,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53821,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53829,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53835,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53840,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53849,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53861,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53863,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53872,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53882,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53889,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53913,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53927,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53929,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53932,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53940,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53951,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53961,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53968,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53975,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53985,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53996,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,53998,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54008,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54019,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54033,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54042,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54048,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54054,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54074,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54089,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54100,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54106,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54113,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54121,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54131,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54144,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54154,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54164,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54175,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54183,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54191,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54206,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54216,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54222,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54234,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54244,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54254,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54264,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54275,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54281,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54301,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54309,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54311,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,54316,added,audit,named as a pattern block in my address-label data; nonce in a lane; on the counter; unspent; no other miner's run within 100 blocks
+2026-12-07,30250,removed,spend,"the reward moved at block 979,184 (82945ecd578d1ec484e470833c6bc1bf332f2ce1ecd2d2636ef8f17053b1b3ad); extra nonce 195 sits where the pattern's counter crosses another miner's run that started at block 30,055, so the counters could not decide it and the spend did"
+2026-12-30,28752,removed,retired lane,"nonce lane S3 was retired by block 25,735 (last block all lists agree on: 25,730); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,36191,removed,retired lane,"nonce lane S3 was retired by block 25,735 (last block all lists agree on: 25,730); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,42574,removed,retired lane,"nonce lane S5 was retired by block 18,015 (last block all lists agree on: 18,004); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,45329,removed,retired lane,"nonce lane S5 was retired by block 18,015 (last block all lists agree on: 18,004); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,46684,removed,retired lane,"nonce lane S5 was retired by block 18,015 (last block all lists agree on: 18,004); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,46710,removed,retired lane,"nonce lane S5 was retired by block 18,015 (last block all lists agree on: 18,004); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,46993,removed,retired lane,"nonce lane S3 was retired by block 25,735 (last block all lists agree on: 25,730); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,49174,removed,retired lane,"nonce lane S4 was retired by block 21,308 (last block all lists agree on: 21,296); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,49797,removed,retired lane,"nonce lane S3 was retired by block 25,735 (last block all lists agree on: 25,730); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,49867,removed,retired lane,"nonce lane S4 was retired by block 21,308 (last block all lists agree on: 21,296); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,49973,removed,retired lane,"nonce lane S4 was retired by block 21,308 (last block all lists agree on: 21,296); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,52306,removed,retired lane,"nonce lane S3 was retired by block 25,735 (last block all lists agree on: 25,730); a retired-lane block fits the pattern's counter only at the chance rate"
+2026-12-30,26658,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,26885,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,30177,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,35554,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,45330,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,45933,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,45935,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,52305,added,comparison,"inside the counter, no run-mate within 100 blocks; on Conor Grogan's main list"
+2026-12-30,165,added,score,cautious score 0.937 (0.9 or more); on Conor Grogan's main list
+2026-12-30,166,restored,score,cautious score 0.986 (0.9 or more); on Conor Grogan's main list
+2026-12-30,168,added,score,cautious score 0.994 (0.9 or more); on Conor Grogan's main list
+2026-12-30,172,added,score,cautious score 0.977 (0.9 or more); on Conor Grogan's main list
+2026-12-30,175,added,score,cautious score 0.977 (0.9 or more); on Conor Grogan's main list
+2026-12-30,193,added,score,cautious score 0.945 (0.9 or more); on Conor Grogan's main list
+2026-12-30,197,added,score,cautious score 0.981 (0.9 or more); on Conor Grogan's main list
+2026-12-30,2140,added,score,cautious score 0.929 (0.9 or more); on Conor Grogan's main list
+2026-12-30,18043,added,score,cautious score 0.968 (0.9 or more); on Conor Grogan's main list
+2026-12-30,25727,added,score,cautious score 0.941 (0.9 or more); on Conor Grogan's main list
+2026-12-30,26837,added,score,cautious score 0.978 (0.9 or more); on Conor Grogan's main list
+2026-12-30,26875,added,score,cautious score 0.981 (0.9 or more); on Conor Grogan's main list
+2026-12-30,29342,added,score,cautious score 0.910 (0.9 or more); on Conor Grogan's main list
+2026-12-30,30129,restored,score,cautious score 0.954 (0.9 or more); on Conor Grogan's main list
+2026-12-30,34795,added,score,cautious score 0.903 (0.9 or more); on Conor Grogan's main list
+2026-12-30,45920,added,score,cautious score 0.996 (0.9 or more); on Conor Grogan's main list
+2026-12-30,45928,added,score,cautious score 0.992 (0.9 or more); on Conor Grogan's main list
+2026-12-30,46994,added,score,cautious score 0.996 (0.9 or more); on Conor Grogan's main list
+2026-12-30,48907,added,score,cautious score 0.988 (0.9 or more); on Conor Grogan's main list
+2026-12-30,49518,added,score,cautious score 0.999 (0.9 or more); on Conor Grogan's main list
+2026-12-30,51527,added,score,cautious score 0.994 (0.9 or more); on Conor Grogan's main list
+2026-12-30,51783,added,score,cautious score 1.000 (0.9 or more); on Conor Grogan's main list
+2026-12-30,52643,added,score,cautious score 0.992 (0.9 or more); on Conor Grogan's main list
+2026-12-30,53007,added,score,cautious score 0.957 (0.9 or more); on Conor Grogan's main list
+2026-12-30,54070,added,score,cautious score 0.967 (0.9 or more); on Conor Grogan's main list
+2026-12-30,1921,removed,stock run,"3 run-mates within 100 blocks at a matching hash rate (start height 1,916; this block implies 0.041 MH/s)"
+2026-12-30,13812,removed,stock run,"5 run-mates within 100 blocks at a matching hash rate (start height 13,810; this block implies 0.038 MH/s)"
+2026-12-30,25053,removed,stock run,"10 run-mates within 100 blocks at a matching hash rate (start height 24,959; this block implies 0.081 MH/s)"
+2026-12-30,25816,removed,stock run,"7 run-mates within 100 blocks at a matching hash rate (start height 25,777; this block implies 0.362 MH/s)"
+2026-12-30,29353,removed,stock run,"3 run-mates within 100 blocks at a matching hash rate (start height 29,324; this block implies 0.299 MH/s)"
+2026-12-30,29566,removed,stock run,"7 run-mates within 100 blocks at a matching hash rate (start height 29,489; this block implies 0.289 MH/s)"
+2026-12-30,170,added,score,cautious score 0.980 (0.9 or more); on Wicked's list; the test of earlier that day had read only the blocks on Conor Grogan's list
+2026-12-30,14450,added,co-spend,"spent at block 56,173 in one transaction (499d0f5d452891ebe18a8c23cc0a554459a0ba3341ef021f3fae15926a977ffd) of 10 inputs, the other nine all rewards on the list (blocks 1,760 / 3,479 / 9,443 / 9,925 / 10,645 / 15,817 / 19,093 / 23,014 / 28,593); on Conor Grogan's main list and Wicked's"
