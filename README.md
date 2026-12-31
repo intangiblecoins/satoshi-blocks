@@ -74,8 +74,11 @@ are on mine and on neither of theirs (26,796, 28,799 and 49,415), and block 26,7
 count leaves out the genesis block, whose reward cannot be spent and which no list here counts.
 
 The largest single difference with Conor Grogan's ledger is one week: 47 blocks from January 23 to 26, 2009 that his
-ledger sets aside as collisions and mine keeps. 44 of them climb on one extra-nonce line of their own, where random
-draws of other blocks from the same heights give 20 at most. I read that as a second counter running beside the first.
+ledger sets aside as collisions and mine keeps. At those heights (1,403 to 1,921) the 409 blocks on his own main list
+climb on exactly two extra-nonce lines, with none left over, and the 47 sit on those same two lines: of the 456 blocks
+together, two rising lines hold 455. Of 47 blocks drawn at random from those on no list at the same heights, the two
+lines hold 2 at most. I read that as two counters running side by side, and the 47 as blocks on them. (Version 1.1.0
+said here that 44 of the 47 climb on a line "of their own". They do climb, but the line is not their own.)
 
 `tools/compare_lists.py` prints the table from their own files, so you can run it again when either list moves.
 

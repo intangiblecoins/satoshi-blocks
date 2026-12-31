@@ -3,6 +3,18 @@
 Versions of the list. Each release is a tag; `data/manifest.json` carries the version and the chain tip the spend
 status was read at. Dates are UTC.
 
+## 1.1.1 (2026-12-31)
+
+A correction to the README. No block, score or data file changed: the files in `data/` and `inputs/` are those of
+1.1.0, and `data/manifest.json` still says 1.1.0.
+
+- Version 1.1.0 said that 44 of the 47 blocks of January 23 to 26, 2009 which Conor Grogan's ledger sets aside and
+  mine keeps climb on an extra-nonce line "of their own", and read that as a second counter beside the first. They
+  do climb, but the line is not their own. At those heights (1,403 to 1,921) the 409 blocks on his own main list sit
+  on exactly two rising extra-nonce lines, and the 47 sit on those same two: two lines hold 455 of the 456 blocks
+  together, and of 47 blocks drawn at random from those on no list there, 2 at most. That is a better reason to keep
+  them, and a different one.
+
 ## 1.1.0 (2026-12-30)
 
 After [issue #1](https://github.com/intangiblecoins/satoshi-blocks/issues/1), in which Eli Nagar checked version 1.0
