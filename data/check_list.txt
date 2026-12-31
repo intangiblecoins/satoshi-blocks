@@ -1,0 +1,41 @@
+1. TWO COUNTERS, blocks 1,400 to 1,915. A line is strictly rising: two blocks with one extra nonce are on different lines.
+  on the list: 458 blocks. One rising line holds at most 257; lines needed for all: 2
+  of them on Conor Grogan's main list: 412; lines needed: 2. The other 46, put in one at a time beside those 412: 46 of 46 keep it at two
+  not on the list: 58 blocks. Put in one at a time beside the listed blocks, 57 break the pair; keeping it at two: 1,408 (spent, in a lane in use)
+  not on the list: 58 blocks. Put in one at a time beside the 412 alone, 56 break the pair; keeping it at two: 1,408 (spent, in a lane in use), 1,412 (spent, not in a lane in use)
+  against the score, which reads only a block's nearest neighbors: the 46 listed blocks in dispute score 0.969 or more (lowest: 1,544); the 10 unlisted blocks in a lane score 0.345 or less (highest: 1,408); the 48 other blocks would score 0.295 or less (highest: 1,409)
+  listed blocks the score's own counter reading counts as a miss: 12 (1,429, 1,458, 1,537, 1,584, 1,602, 1,625, 1,662, 1,669, 1,682, 1,730, 1,854, 1,893); in dispute among them: 1,537 (score 0.978), 1,854 (score 0.985)
+  the stretch 1,400 to 1,921: 459 listed blocks need 3 lines, and two hold 458 of them; the 412 on Conor Grogan's main list need 2
+  the stretch 1,403 to 1,921: 456 listed blocks need 3 lines, and two hold 455 of them; the 409 on Conor Grogan's main list need 2
+
+2. THE RUN RULE, MEASURED on blocks outside every lane, which are treated as other miners'. A run's other blocks: the issue's
+  screen counts every block off the list with the same start height within 100; the rule's own test counts other blocks
+  (nonce not in a lane in use) and drops them all when the match is read as two counters crossing.
+  blocks outside every lane that are                                                                blocks   unspent    share   and fit the counter   unspent   start heights   with an unspent block
+  3 or more blocks off the list share its start height within 100, all spent (the issue's screen)   11,246        41    0.36%                   168         0           1,616                      41
+  on a run by the rule's own test, every other block of the run spent                               12,390        59    0.48%                   190         0           2,097                      58
+  on a run by the rule's own test, at least one other block spent (what the rule asks)              12,894       210    1.63%                   204         3           2,172                     118
+  The shares are per block: a run of ten spent blocks counts ten times. The last two columns count each start height once.
+  on the list and on a run: 33 blocks, 33 of them unspent. Every other block of the run spent: 32. Not every one: 6,347 (4 of 5)
+
+  THE SAME SCREENS TURNED ON BLOCKS IN A LANE IN USE THAT WERE NOT ON THE LIST before any block came onto it this way (the
+  blocks with a run- basis count here as off it). due = what the outside blocks that pass stand for in the lanes, each for
+  2500 x lanes in use / (65536 - 12500). For blocks that fit the counter and are unspent, due is that count for the outside
+  blocks that pass and fit, times the unspent share in the table above; or, where some of those outside blocks are themselves
+  unspent, what those stand for. at most: where none of them is unspent, the 95% bound on their unspent share,
+  1 - 0.05 ^ (1 / blocks), times the larger of found and due; and the same counted by start height, since the blocks of one
+  run are spent together.
+  blocks in a lane in use, off the list then, that are                                              unspent, any counter: found / due   fit the counter: found / due   fit and unspent: found / due / at most / by start height
+  3 or more blocks off the list share its start height within 100, all spent (the issue's screen)                            6 /  5.6                       33 / 20.7                        3 / 0.08 /  0.58 /  0.88
+  on a run by the rule's own test, every other block of the run spent                                                       13 /  7.4                       34 / 22.8                        3 / 0.11 /  0.53 /  0.80
+  on a run by the rule's own test, at least one other block spent (what the rule asks)                                      28 / 22.9                       35 / 24.4                        3 / 0.28 /     - /     -
+  unspent, passing the issue's screen and fitting the counter: 26,824, 26,866, 30,183. With 2 or more blocks in place of 3: 26,824, 26,866, 27,474, 30,183
+  on the list with a run- basis, tested against the issue's screen and the counter: 26,824 (3 of 3 blocks off the list with its start height spent, unspent, counter chance 13.2%); 30,183 (6 of 6 blocks off the list with its start height spent, unspent, counter chance 1.9%)
+
+3. HOW MANY ARE STILL MISSING, by elimination. No score is used.
+  in a lane in use and not on the list: 3,171 blocks; spent 2,769; unspent 402
+  other miners' unspent blocks due among them by chance, each unspent comparison block standing for its share of the lanes in use:
+  comparison blocks                           unspent   stands for            due   left over   sd (due alone)   sd (with the comparison's own noise)
+  outside every lane (the issue's)              3,082   n / (65536 - 12500)  382.4        19.6             19.6                                   20.9
+  every other block (the score's own)           3,410   n / (65536 - n)      380.9        21.1             19.5                                   20.8
+  beside it, the scores of the blocks in dispute that are not on the list add up to 38.5 pattern blocks: 13.0 among the unspent, 25.4 among the spent

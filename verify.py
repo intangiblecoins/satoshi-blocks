@@ -2,27 +2,46 @@
 """Check this repository against itself, and against your own Bitcoin Core node.
 
     python3 verify.py                                  # offline, about a minute
-    python3 verify.py --quick                          # offline, skips re-running the score (a few seconds)
+    python3 verify.py --quick                          # offline, skips re-running the score, so it does not check the
+                                                       # readings, score_lists_low, one_neighbor or the report
     python3 verify.py --node http://127.0.0.1:8332     # also re-reads the chain and the spend status from your node
 
 Offline it checks that
   1. every file has the checksum in data/SHA256SUMS and the content hash in data/manifest.json;
   2. the chain table is whole (blocks 0 to 55,000) and each row is consistent: the coinbase transaction id rebuilt from
      its script, value and key is the one recorded, the address is the hash of the key, the key is a point on the curve,
-     the extra nonce is the one in the script;
+     the extra nonce is the one in the script; and for every block with one transaction (53,683 of the 55,001) the block
+     header rebuilt from the row and the hash of the row above hashes to the recorded hash and meets its difficulty,
+     which ties down that block's time and nonce and the hash of the block before it;
   3. the list is the chain's data for exactly the blocks in inputs/list.csv, every block's nonce is in a lane that was
      in use at its height, and the totals are the manifest's;
-  4. the dated changes in inputs/changes.csv replay from the 21,953-block starting list to exactly today's list;
-  5. tools/score.py, run again on the chain table and inputs/calibration.csv, gives data/scores_1_54316.csv.gz to the
-     last digit; the weak flags follow from those scores; and every column of the list, every open question and every
-     figure in the manifest is what tools/build_data.py makes of inputs/ and the chain files;
-  6. the two rules hold: every block in an active lane that implies 1.8 MH/s or more over at least a minute is on the
-     list, and no block on the list sits on another miner's run whose other blocks are all unspent.
+  4. the starting list, worked out from today's list and the first dated change at each height in inputs/changes.csv,
+     is 21,953 blocks from 3 to 49,973, and the changes replay from it, in file order and without contradicting one
+     another, to exactly today's list, passing on the way through the list that inputs/calibration.csv records as mine
+     on the morning of 2026-12-30;
+  5. tools/score.py, run again on the chain table and inputs/calibration.csv, gives data/scores_1_54316.csv.gz,
+     data/score_fit.json and data/score_report.txt to the last character. Then, without that tool: who is "other",
+     "agreed" and "disputed" follows from the lane table and the lists alone; every score follows from its row's three
+     ratios and the fitted numbers; and at those numbers the likelihood of the lane count has zero slope for the file's
+     own rows (that this stationary point is the maximum rests on the fitting routine, which step 0 tests and the full
+     run repeats). The weak flags follow from the scores, and every column of the list, every open question and
+     every figure in the manifest is what tools/build_data.py makes of inputs/ and the chain files;
+  6. the two rules hold: every block from 1 to 54,316 in an active lane that implies 1.8 MH/s or more over at least a
+     minute is on the list, and no block on the list sits on another miner's run whose other blocks are all unspent;
+     and tools/check_list.py, run again, prints data/check_list.txt to the last character, and every block that came
+     onto the list by the stricter run test (a run- basis) passes it;
+  0. (first) the fitting routine itself finds numbers planted in made-up data.
 With --node it also checks that
   7. your node gives the same chain table, block for block;
-  8. every reward on the list is spent or unspent as recorded, at your node's tip, and each recorded spending
-     transaction is in the block recorded and spends that reward. A reward that has moved since the recorded tip is
-     reported as NEWS, not as a failure of the data.
+  8. the recorded tip is a block of your node's chain; every one of the 55,001 rewards, on the list or not, is spent or
+     unspent as recorded, at your node's tip; and each recorded spending transaction is in the block recorded and spends
+     that reward. A reward that has moved since the recorded tip is reported as NEWS, not as a failure of the data.
+
+Covered by checksum only, because nothing in the repository derives them: data/check_forms.txt, data/check_known_answer.txt
+and data/check_sensitivity.txt (each names the tool that prints it again, in about a minute); the dates and the wording in inputs/changes.csv; for the 1,318 blocks with more than one
+transaction, the time, the nonce and the transaction count in the chain table, and for the 196 of them whose next block
+also has more than one, the hash; and, offline, the spend status of every block and the tip it was read at. --node
+checks all of these but the first two.
 
 Needs `rest=1` in bitcoin.conf for --node. Python 3.9+ standard library only. Exit status 0 when everything holds.
 """
@@ -30,13 +49,16 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import btc  # noqa: E402
 import build_data  # noqa: E402
+import check_list  # noqa: E402
 import extract_chain  # noqa: E402
 import score  # noqa: E402
 
@@ -67,7 +89,28 @@ def first_bad(pairs):
     return ""
 
 
+def tools():
+    """the fitting routine, on made-up data whose answer is known: counts laid out exactly as the model says they fall"""
+    print("0. the fitting routine")
+    form = dict(levels="one", slopes=(("run",), ("rate", "counter")), not_read=True)
+    want, w, pts = [0.5, 0.4, 0.7, -2.0], 0.1, []
+    for run, rest, far in ((-3.0, 0.0, 0), (0.0, -2.0, 0), (0.0, 0.0, 0), (0.0, 2.0, 0), (-3.0, 3.0, 0), (1.0, 4.0, 0), (0.0, 1.0, 1), (1.0, 3.0, 1)):
+        z = score.form_row(form, 0, dict(run=run, rate=rest, counter=0.0), far)
+        g = math.exp(sum(want[i] * zi for i, zi in z))
+        pts += [(z, w, 1)] * round(4000 * w * (1 + g)) + [(z, w, 0)] * 4000
+    theta, cov, ll = score.lane_count(pts, 4)
+    check(max(abs(a - b) for a, b in zip(theta, want)) < 0.02 and all(cov[i][i] > 0 for i in range(4)),
+          f"tools/score.py lane_count finds a = 0.5, b = 0.4 and 0.7, c = -2.0 planted in {len(pts):,} made-up blocks",
+          str([round(t, 4) for t in theta]))
+    x = score.solve([[4.0, 1.0, 0.0], [1.0, 3.0, 1.0], [0.0, 1.0, 2.0]], [6.0, 10.0, 8.0])
+    check(max(abs(a - b) for a, b in zip(x, [1.0, 2.0, 3.0])) < 1e-12 and abs(score.stands_for(54_316) - 5000 / 60536) < 1e-15
+          and abs(score.stands_for(1) - 12500 / 53036) < 1e-15 and score.rate_cell(None, 5) == "clock"
+          and score.rate_cell(2e6, 59) == "short/lt6.6" and score.rate_cell(2e6, 60) == "mid/lt6.6" and score.rate_cell(1e7, 120) == "long/ge7",
+          "and its small parts give known answers (a three-by-three system, what an other block stands for, the rate cells)")
+
+
 def offline(quick):
+    tools()
     print("1. files")
     with open(D("data", "manifest.json")) as f:
         man = json.load(f)
@@ -81,6 +124,27 @@ def offline(quick):
     check(not bad, "every file matches data/SHA256SUMS", ", ".join(bad))
     bad = [p for p, want in man["content_sha256"].items() if btc.content_sha256(D(*p.split("/"))) != want]
     check(not bad, "every file's content matches data/manifest.json", ", ".join(bad))
+    with open(D("data", "SHA256SUMS")) as f:
+        summed = [line.split()[1] for line in f]
+    check(sorted(man["content_sha256"]) == sorted(build_data.FILES) and sorted(summed) == sorted(build_data.FILES + ["data/manifest.json"]),
+          f"and the files covered are exactly the {len(build_data.FILES)} that tools/build_data.py names, plus the manifest")
+
+    bad = []
+    tables = sorted({p for p in summed if p.endswith((".csv", ".csv.gz"))}
+                    | {"inputs/" + n for n in os.listdir(D("inputs")) if n.endswith(".csv")})
+    for path in tables:
+        with btc.open_in(D(*path.split("/"))) as f:
+            rd = csv.reader(f)
+            width = len(next(rd))
+            if any(len(row) != width for row in rd):
+                bad.append(path)
+    check(not bad, f"every row of the {len(tables)} tables has as many cells as its header", ", ".join(bad))
+    twice = []
+    for name in ("list.csv", "spends.csv", "calibration.csv"):
+        hs = [r["height"] for r in read("inputs", name)]
+        if len(set(hs)) != len(hs):
+            twice.append(name)
+    check(not twice, "no block has two rows in inputs/list.csv, inputs/spends.csv or inputs/calibration.csv", ", ".join(twice))
 
     print("2. the chain table")
     chain = read("data", "chain_0_55000.csv.gz")
@@ -95,15 +159,44 @@ def offline(quick):
             bad.append(r["height"])
     check(not bad, "each coinbase id, address, key and extra nonce follows from the row's own script, value and key",
           f"{len(bad)} rows, first {bad[:5]}")
+    bad, single, easiest, above = [], 0, 0xFFFF << 208, "00" * 32
+    for r in chain:
+        if r["tx_count"] == "1":                                # then the merkle root is the coinbase transaction's id
+            single += 1
+            script = bytes.fromhex(r["coinbase_script"])
+            bits = script[1:5] if script[:1] == b"\x04" else b""  # the early client's coinbase script opens with the block's target
+            ok = len(bits) == 4
+            if ok:
+                head = ((1).to_bytes(4, "little") + bytes.fromhex(above)[::-1] + bytes.fromhex(r["coinbase_txid"])[::-1]
+                        + int(r["time"]).to_bytes(4, "little") + bits + int(r["nonce"]).to_bytes(4, "little"))
+                found = hashlib.sha256(hashlib.sha256(head).digest()).digest()[::-1].hex()
+                target = int.from_bytes(bits[:3], "little") << 8 * (bits[3] - 3)
+                ok = found == r["hash"] and int(found, 16) <= target <= easiest
+            if not ok:
+                bad.append(r["height"])
+        above = r["hash"]
+    check(not bad and single == 53_683, f"the header of each of the {single:,} blocks with one transaction, rebuilt from its row and the "
+          "hash of the row above, hashes to the recorded hash and meets its difficulty", f"{len(bad)} rows, first {bad[:5]}")
     C = {int(r["height"]): r for r in chain}
 
     print("3. the list")
     lst = read("inputs", "list.csv")
+    strays = [r["height"] for r in lst if not (r["height"].isdigit() and 1 <= int(r["height"]) <= btc.PATTERN_END)]
+    if strays:                                                  # nothing below can be read against such a list
+        check(False, f"every row of inputs/list.csv is a block from 1 to {btc.PATTERN_END:,}", str(strays[:5]))
+        print(f"\nFAILED: {len(FAILED)} check(s)")
+        sys.exit(1)
     rows = read("data", "satoshi_blocks.csv")
     check([r["height"] for r in rows] == [r["height"] for r in lst] and len({r["height"] for r in rows}) == len(rows),
           f"data/satoshi_blocks.csv holds exactly the {len(lst):,} blocks of inputs/list.csv, each once")
     spends = {r["height"]: r for r in read("inputs", "spends.csv")}
-    status = {r["height"]: r["unspent"] == "1" for r in read("data", "coinbase_status.csv.gz")}
+    status_rows = read("data", "coinbase_status.csv.gz")
+    status = {r["height"]: r["unspent"] == "1" for r in status_rows}
+    check([(r["height"], r["coinbase_txid"], r["vout"]) for r in status_rows] == [(c["height"], c["coinbase_txid"], "0") for c in chain]
+          and all(r["unspent"] in ("0", "1") for r in status_rows),
+          "the status file names output 0 of each block's own coinbase transaction, for the same 55,001 blocks")
+    check(set(spends) <= {r["height"] for r in lst}, "every recorded spend is of a block on the list",
+          str(sorted(set(spends) - {r["height"] for r in lst})[:5]))
     bad = ""
     total = unspent_sat = 0
     for r in rows:
@@ -144,8 +237,10 @@ def offline(quick):
     for r in changes:
         first.setdefault(r["height"], r["action"])
     seed = ({r["height"] for r in lst if r["height"] not in first} | {h for h, a in first.items() if a == "removed"})
-    state, bad = set(seed), ""
+    state, bad, before = set(seed), "", None
     for r in changes:
+        if before is None and r["date"] >= "2026-12-30":        # the day the three lists were read: inputs/calibration.csv has mine as it stood
+            before = set(state)
         if r["action"] == "removed":
             bad = bad or ("" if r["height"] in state else f"block {r['height']} removed on {r['date']} but not on the list then")
             state.discard(r["height"])
@@ -158,31 +253,107 @@ def offline(quick):
     check(len(seed) == 21_953 and min(map(int, seed)) == 3 and max(map(int, seed)) == 49_973,
           "the starting list is 21,953 blocks, 3 to 49,973", f"{len(seed)}")
     check(not bad and state == {r["height"] for r in lst}, f"the {len(changes)} dated changes replay to today's list", bad)
+    mine_then = {r["height"] for r in read("inputs", "calibration.csv") if r["mine"] == "1"}
+    check(before == mine_then, f"and on the way, before the changes of 2026-12-30, the list is the {len(mine_then):,} blocks that inputs/calibration.csv "
+          "records as mine")
     last = {}
     for r in changes:
         last[r["height"]] = r
     bad = first_bad((f"block {r['height']} basis", r["basis"],
                      "seed" if r["height"] not in last else "seed-restored" if last[r["height"]]["action"] == "restored"
-                     else f"{ {'audit': 'audit', 'comparison': 'comparison', 'score': 'score', 'co-spend': 'cospend', 'speed': 'speed'}.get(last[r['height']]['rule'], '?')}-{last[r['height']]['date']}")
+                     else f"{ {'audit': 'audit', 'comparison': 'comparison', 'score': 'score', 'co-spend': 'cospend', 'speed': 'speed', 'run': 'run'}.get(last[r['height']]['rule'], '?')}-{last[r['height']]['date']}")
                     for r in lst)
     check(not bad, "each row's basis is its last dated change", bad)
 
     print("5. the scores")
     shipped = read("data", "scores_1_54316.csv.gz")
     S = {r["height"]: r for r in shipped}
+    calib_rows = read("inputs", "calibration.csv")
+    with btc.open_in(D("data", "scores_1_54316.csv.gz")) as f:
+        header = next(csv.reader(f))
+    check(header == score.OUT_COLUMNS and [r["height"] for r in shipped] == [str(h) for h in range(1, btc.PATTERN_END + 1)],
+          f"data/scores_1_54316.csv.gz has exactly the tool's {len(score.OUT_COLUMNS)} columns and one row for each block from 1 to {btc.PATTERN_END:,}")
     if quick:
         print("  skip  re-running the score (--quick)")
     else:
         B = score.load_blocks(chain)
-        R = score.run(B, *score.load_lists(read("inputs", "calibration.csv"), B))
+        lists_ = score.load_lists(calib_rows, B)
+        R = score.score_all(B, *lists_)
         again = [[str(v) for v in row] for row in score.rows(R)]
         check(again == [[r[c] for c in score.OUT_COLUMNS] for r in shipped],
               f"tools/score.py gives data/scores_1_54316.csv.gz again, all {len(shipped):,} rows")
+        with open(D("data", "score_fit.json")) as f:
+            check(score.fit_summary(R) == json.load(f), "and data/score_fit.json")
+        spent_ = {int(r["height"]): r["unspent"] != "1" for r in read("data", "coinbase_status.csv.gz")}
+        with open(D("data", "score_report.txt")) as f:
+            check(score.report(R, spent_, (lists_[0], lists_[1], lists_[3])) + "\n" == f.read(), "and data/score_report.txt, every table in it")
+    # from here on without tools/score.py: the groups, from the lane table and the lists alone
+    calib = {r["height"]: r for r in calib_rows}
+    on_all = {h for h, r in calib.items() if r["mine"] == "1" and r["grogan"] in ("high", "med") and r["wicked"] == "1"}
+    on_list = dict(mine=lambda r: r.get("mine") == "1", grogan=lambda r: r.get("grogan") in ("high", "med"), wicked=lambda r: r.get("wicked") == "1")
+    bad = ""
+    for r in shipped:
+        h = int(r["height"])
+        active = btc.lane_status(h, int(C[h]["nonce"]))[1] == "active"
+        lanes = 2500 * sum(1 for last in btc.LANE_LAST.values() if h <= last)
+        ratios = float(r["lr_counter"]) * float(r["lr_run"]) * float(r["lr_rate"])
+        bad = bad or first_bad([
+            (f"block {h} lane status", r["lane_status"] == "active", active),
+            (f"block {h} group", r["group"], "other" if not active else "agreed" if r["height"] in on_all else "disputed"),
+            (f"block {h} stands for", r["stands_for"], f"{lanes / (65536 - lanes):.8f}" if not active else ""),
+            (f"block {h} has a score", (r["score"] != "", r["score_cautious"] != "", r["score_lists_low"] != "", r["score_lists_runs"] != "",
+                                        r["one_neighbor"] != "", r["as_if_disputed"] != ""),
+             (r["group"] == "disputed",) * 5 + (r["group"] == "other",)),
+            (f"block {h} is scored by as many other choices of lists as leave it in dispute", r["score_lists_runs"],
+             str(sum(1 for alt in score.OTHER_LISTS if not all(on_list[n](calib.get(r["height"], {})) for n in alt))) if r["group"] == "disputed" else ""),
+            (f"block {h} log10_l is the log of its three ratios", abs(float(r["log10_l"]) - math.log10(ratios)) < 5e-6, True),
+            (f"block {h} unread counter is worth 1", r["counter"] != "far" or float(r["lr_counter"]) == 1.0, True),
+            (f"block {h} lowest score under other lists is not above its score",
+             "" in (r["score"], r["score_lists_low"]) or float(r["score_lists_low"]) <= float(r["score"]), True),
+        ])
+    check(not bad, "other = nonce not in a lane in use, agreed = in one and on all three lists, disputed = the rest; an other block "
+          "stands for lanes x 2500 / (65536 - lanes x 2500) lane blocks; only disputed blocks carry a score, and score_lists_runs "
+          "counts the other choices of lists that leave the block in dispute", bad)
+    # every score, from its own row and the fitted numbers
+    with open(D("data", "score_fit.json")) as f:
+        fit = json.load(f)
+    theta, cov, names = fit["values"], fit["covariance"], fit["numbers"]
+    nl = len(fit["periods"]) if fit["levels"] == "period" else 1
+    period = lambda h: next(i for i, (lo, hi) in enumerate(fit["periods"]) if lo <= h <= hi)   # noqa: E731
+    grad, info, bad = [0.0] * len(theta), [0.0] * len(theta), ""
+    for r in shipped:
+        if r["group"] == "agreed":
+            continue
+        h = int(r["height"])
+        z = [(period(h) if nl > 1 else 0, 1.0)]
+        z += [(nl + i, sum(math.log(float(r["lr_" + k])) for k in g)) for i, g in enumerate(fit["slopes"])]
+        if fit["not_read"]:
+            z.append((nl + len(fit["slopes"]), float(r["counter"] == "far")))
+        eta = sum(theta[i] * zi for i, zi in z)
+        s = 1 / (1 + math.exp(-eta))
+        if r["group"] == "disputed":
+            low = 1 / (1 + math.exp(-(eta - 2 * math.sqrt(max(0.0, sum(cov[i][j] * zi * zj for i, zi in z for j, zj in z))))))
+            bad = bad or first_bad([(f"block {h} score", r["score"] != "" and abs(float(r["score"]) - s) < 2e-5, True),
+                                    (f"block {h} cautious score", r["score_cautious"] != "" and abs(float(r["score_cautious"]) - low) < 2e-5, True)])
+        else:
+            bad = bad or first_bad([(f"block {h} score as if disputed", r["as_if_disputed"] != "" and abs(float(r["as_if_disputed"]) - s) < 2e-5, True)])
+        lanes = 2500 * sum(1 for last in btc.LANE_LAST.values() if h <= last)
+        u = lanes / (65536 - lanes) * (1 + math.exp(eta))
+        d, v = ((r["group"] == "disputed") - u / (1 + u)) * s, u / (1 + u) ** 2 * s * s
+        for i, zi in z:
+            grad[i] += d * zi
+            info[i] += v * zi * zi
+    check(not bad, f"every score is g / (1 + g), with ln g from its own row's three ratios and the {len(theta)} fitted numbers "
+          f"({', '.join(names)}), and the cautious score is that with ln g two standard errors lower", bad)
+    worst = max(abs(g) / math.sqrt(i) for g, i in zip(grad, info))
+    check(worst < 0.01, f"at those numbers the likelihood of the lane count has zero slope for the file's own {sum(1 for r in shipped if r['group'] != 'agreed'):,} "
+          "disputed and other blocks (its slope there is zero)", f"slope up to {worst:.3f} standard errors")
     weak = {r["height"] for r in rows if r["weak"] == "1"}
-    low = {r["height"] for r in lst if S[r["height"]]["group"] != "agreed" and float(S[r["height"]]["score"]) < 0.5}
-    check(weak == low, f"the {len(weak)} weak flags are the rows not on all three lists that score below 0.5")
-    bad = first_bad((f"block {r['height']} score", (r["score"], r["score_cautious"], r["agreed"]),
-                     (S[r["height"]]["score"], S[r["height"]]["score_cautious"], str(int(S[r["height"]]["group"] == "agreed"))))
+    low = {r["height"] for r in lst if S[r["height"]]["group"] == "disputed" and float(S[r["height"]]["score"]) < 0.5}
+    check(weak == low, f"the {len(weak)} weak flags are the disputed rows that score below 0.5")
+    bad = first_bad((f"block {r['height']} score", (r["score"], r["score_cautious"], r["score_lists_low"], r["score_lists_runs"], r["one_neighbor"], r["agreed"]),
+                     (S[r["height"]]["score"], S[r["height"]]["score_cautious"], S[r["height"]]["score_lists_low"], S[r["height"]]["score_lists_runs"],
+                      S[r["height"]]["one_neighbor"], str(int(S[r["height"]]["group"] == "agreed"))))
                     for r in rows)
     check(not bad, "the list's score columns are the score file's", bad)
     try:
@@ -198,9 +369,14 @@ def offline(quick):
                         for r, b in zip(oq_file, built) for i, c in enumerate(build_data.OPEN_COLUMNS))
         check(len(built) == len(oq_file) and not bad, "and so is every row of data/open_questions.csv", bad)
         bad = first_bad((f"manifest {k}", man.get(k), v) for k, v in A["manifest"].items())
-        check(not bad, "and every figure in data/manifest.json", bad)
-    except SystemExit as e:
-        check(False, "tools/build_data.py accepts inputs/ and the chain files", str(e))
+        heads = []
+        for name in ("satoshi_blocks.csv", "open_questions.csv"):
+            with open(D("data", name), newline="") as f:
+                heads.append(next(csv.reader(f)))
+        check(not bad and set(man) == set(A["manifest"]) | {"content_sha256"} and heads == [build_data.LIST_COLUMNS, build_data.OPEN_COLUMNS],
+              "and every figure in data/manifest.json; none of the three has a column or a key the tools do not make", bad)
+    except (SystemExit, KeyError, ValueError, IndexError) as e:
+        check(False, "tools/build_data.py accepts inputs/ and the chain files", repr(e))
     print("6. the two rules that put a block on the list or take it off")
     on = {r["height"] for r in lst}
     cal = {r["height"]: r for r in read("inputs", "calibration.csv")}
@@ -216,7 +392,7 @@ def offline(quick):
     # the run rule: a listed block on another miner's run stays only if at least one other block of that run was spent
     by_start = {}
     for h, r in S.items():
-        if h not in cal:
+        if r["group"] == "other":
             by_start.setdefault(r["start_height"], []).append(int(h))
     on_run, unspent_runs = set(), []
     for r in rows:
@@ -234,6 +410,16 @@ def offline(quick):
           and all(oq[h] == "listed-on-a-run" for h in on_run) and all(oq[h] == "listed-weak" for h in weak - on_run),
           f"data/open_questions.csv carries the {len(on_run)} blocks on a run, the {len(weak - on_run)} other weak blocks and the "
           f"{len(cand)} blocks another list carries and mine does not ({len(oq)} rows in all)")
+    try:
+        again = check_list.build(ROOT)
+        with open(D("data", "check_list.txt")) as f:
+            check(again + "\n" == f.read(),
+                  "tools/check_list.py, run again, prints data/check_list.txt: the two counters, the run rule measured, the count by elimination")
+        check("DOES NOT PASS" not in again, "and every block on the list with a run- basis is unspent, fits the counter and has three or more "
+              "blocks off the list with its start height within 100, all spent",
+              ", ".join(re.findall(r"([0-9,]+) \([^()]*DOES NOT PASS", again)))
+    except (AssertionError, KeyError, ValueError, IndexError) as e:
+        check(False, "tools/check_list.py accepts the list and the data files", repr(e))
     return C, rows, man
 
 
@@ -250,18 +436,21 @@ def online(url, C, rows, man):
             break
     check(not bad, "your node gives the same 55,001 rows", bad)
     print("8. spend status")
-    as_rows = [{"height": r["height"], "coinbase_txid": r["coinbase_txid"]} for r in rows]
-    status, tips = extract_chain.status_pass(node, as_rows)
-    moved = [r for r in rows if r["status"] == "unspent" and not status[int(r["height"])]]
-    back = [r for r in rows if r["status"] == "spent" and status[int(r["height"])]]
-    check(not back, "every reward recorded as spent is spent on your node", str([r["height"] for r in back]))
     at = man["status_at"]["tip_height"]
+    check(tip >= at and node.get(f"blockhashbyheight/{at}.json")["blockhash"] == man["status_at"]["tip_hash"],
+          f"the recorded tip, block {at:,}, is a block of your node's chain")
+    recorded = read("data", "coinbase_status.csv.gz")           # all 55,001 blocks, on the list or not
+    status, tips = extract_chain.status_pass(node, recorded)
+    listed = {r["height"] for r in rows}
+    moved = [r for r in recorded if r["unspent"] == "1" and not status[int(r["height"])]]
+    back = [r for r in recorded if r["unspent"] != "1" and status[int(r["height"])]]
+    check(not back, "every reward recorded as spent is spent on your node", str([r["height"] for r in back][:20]))
     if moved:
         print(f"  NEWS  {len(moved)} reward(s) recorded unspent at block {at:,} are spent at your tip: "
-              + ", ".join(f"block {r['height']} ({r['coinbase_txid']}:0)" for r in moved))
+              + ", ".join(f"block {r['height']} ({r['coinbase_txid']}:0{'' if r['height'] in listed else ', not on the list'})" for r in moved))
     else:
-        print(f"  ok    all {sum(1 for r in rows if r['status'] == 'unspent'):,} rewards recorded unspent at block {at:,} "
-              f"are unspent at block {max(t[0] for t in tips):,}")
+        print(f"  ok    all {sum(1 for r in recorded if r['unspent'] == '1'):,} rewards recorded unspent at block {at:,}, "
+              f"{sum(1 for r in rows if r['status'] == 'unspent'):,} of them on the list, are unspent at block {max(t[0] for t in tips):,}")
     bad = ""
     for r in rows:
         if r["status"] == "spent":

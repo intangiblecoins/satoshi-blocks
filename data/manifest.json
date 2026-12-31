@@ -1,17 +1,78 @@
 {
- "version": "1.1.0",
- "blocks": 22484,
+ "version": "1.2.0",
+ "blocks": 22486,
  "first_block": 1,
  "last_block": 54316,
- "total_btc": "1124202.49000000",
- "unspent": 22465,
- "unspent_btc": "1123252.49000000",
+ "total_btc": "1124302.49000000",
+ "unspent": 22467,
+ "unspent_btc": "1123352.49000000",
  "spent": 19,
  "agreed_with_all_three_lists": 22280,
- "weak": 63,
+ "weak": 14,
  "fast": 13303,
- "on_run": 34,
- "score_below_half": 425,
+ "on_run": 33,
+ "score": {
+  "disputed_blocks": 3376,
+  "at_half_or_more": 218,
+  "of_those_other_miners_by_their_scores": 14.5,
+  "change_side_without_one_neighbor": 27,
+  "at_half_or_more_but_under_it_with_other_lists": 18,
+  "sum_of_scores": 225.0,
+  "fitted": {
+   "a1": 2.504287,
+   "a2": 0.963739,
+   "a3": 1.354419,
+   "a4": 0.815977,
+   "a5": 0.143627,
+   "b_run": 0.401219,
+   "b_rate_counter": 0.672557,
+   "c": -2.382268
+  },
+  "found_against_expected": [
+   {
+    "score_from": 0.0,
+    "score_to": 0.01,
+    "found": 2962,
+    "others_expected": 2904.6,
+    "mean_score": 0.001
+   },
+   {
+    "score_from": 0.01,
+    "score_to": 0.2,
+    "found": 161,
+    "others_expected": 165.6,
+    "mean_score": 0.045
+   },
+   {
+    "score_from": 0.2,
+    "score_to": 0.5,
+    "found": 35,
+    "others_expected": 24.1,
+    "mean_score": 0.333
+   },
+   {
+    "score_from": 0.5,
+    "score_to": 0.8,
+    "found": 30,
+    "others_expected": 9.2,
+    "mean_score": 0.701
+   },
+   {
+    "score_from": 0.8,
+    "score_to": 0.99,
+    "found": 72,
+    "others_expected": 4.9,
+    "mean_score": 0.926
+   },
+   {
+    "score_from": 0.99,
+    "score_to": 1.0,
+    "found": 116,
+    "others_expected": 0.2,
+    "mean_score": 0.998
+   }
+  ]
+ },
  "speed_rule": {
   "mhs": 1.8,
   "seconds": 60,
@@ -21,19 +82,21 @@
   "audit-2026-12-07": 526,
   "comparison-2026-12-30": 8,
   "cospend-2026-12-30": 1,
+  "run-2026-12-31": 2,
   "score-2026-12-30": 24,
   "seed": 21900,
   "seed-restored": 6,
   "speed-2026-12-30": 19
  },
  "open_questions": {
-  "candidate-both": 6,
+  "candidate-both": 4,
   "candidate-grogan": 20,
   "candidate-wicked": 41,
-  "listed-on-a-run": 34,
-  "listed-weak": 59,
+  "listed-on-a-run": 33,
+  "listed-weak": 10,
+  "other-reads-as-pattern": 1,
   "unlisted-fast": 2,
-  "unlisted-high": 2
+  "unlisted-high": 9
  },
  "status_at": {
   "tip_height": 982359,
@@ -46,17 +109,22 @@
   "seed": "github.com/bensig/patoshi-addresses at commit 414637c, patoshi_pubkeys_COMPLETE.csv (21,953 blocks)"
  },
  "content_sha256": {
-  "data/satoshi_blocks.csv": "d5d8d8424517550ed884ddd6e5157c8b87396c8f4023f27058e46e6c7be64218",
-  "data/satoshi_pubkeys.txt": "64e3a79ed0374125a7292378c11eff6d20ad00aa73f54a6035f865dee6121d86",
-  "data/satoshi_addresses.txt": "82d51e831840764bd6839d4f75fbc46722243b84214c08e733fc10e18231ca1c",
-  "data/open_questions.csv": "47a0cabff96cd48717d557b944520546a5100a2997bd053e1538faaba1cb1f45",
+  "data/satoshi_blocks.csv": "9455d6bd996c4925f6865c70751bebdf29f36c02b6955458fc73b4a4e865cc52",
+  "data/satoshi_pubkeys.txt": "21d508537abd0d97a82b91cd7de7f624eaba67b92dffb53a5b626262ae6236c8",
+  "data/satoshi_addresses.txt": "f61295963d25d9af8fd0e43c1fc858ea1a272ba693cd1cc0b039001df441c834",
+  "data/open_questions.csv": "0f64ad96442a974bd304900164af95be747ef130b22833b05d887de776c19455",
   "data/chain_0_55000.csv.gz": "273f1b0e0a5f518122804a9e06d9958c45c5dd1ac84ba5da89f7584732bc1374",
   "data/coinbase_status.csv.gz": "58ba998f39f3ab3ca4d130ec532b83f533a5d6ae70dd72ecd712daf279ad0121",
-  "data/scores_1_54316.csv.gz": "a30d3ef3bc3dc34fdebb22c76879730c850f31d81a5e9e05371ac62ed8bd8cd6",
-  "data/score_report.txt": "bf4a7db530a21f1bf56e6b7e57d4027cf22917f43ff6547c695a921dcedd45d7",
+  "data/scores_1_54316.csv.gz": "661488af8ea3bd6d7d861ab95588ea6feab257efc9bcd03dfc6f3d6576fd32a5",
+  "data/score_fit.json": "df7caf67282e83eb4fc93852ab5dbf703a8d5b4da2c2ceb8f2ce2137791dc6d3",
+  "data/score_report.txt": "df54b8e065f1f007b286558a294d28582b6e8ca522ee13d95274008b0bcd9e6f",
+  "data/check_forms.txt": "2594e31c45d76dba2f0297da596405a14d2ad188f06a78a86468777870a39bb9",
+  "data/check_sensitivity.txt": "31a1ad38ceb2798fcdb58fbdbc12b25ef3bfe5e96e48ecdcab9d7871bb3e07b8",
+  "data/check_known_answer.txt": "676a1c9445ae26fc06dee4f110534282ce47044775636cbac0c9928793671b3b",
+  "data/check_list.txt": "105c6299f351f294874de725670a6c60c171cb9fe757319234f5be51ae0431d4",
   "data/tip.json": "693d5e1f1f74e2e6ee82554d515b2ab661fa04db842b1500aa636623a1baf4e8",
-  "inputs/list.csv": "07a2daf513463d244d7ef1942397481ae1a10a0afd699df4b76b1ab2f26d99e0",
-  "inputs/changes.csv": "0c566ef5eae4245c65cdf6055434a672f8fa1e3f3d54363c3c8c319d29d12f03",
+  "inputs/list.csv": "479f0ff4021ca8e91f60138eab43fd5f760f3a8b2ec44e87c91a07a2cd1aadb9",
+  "inputs/changes.csv": "c436768267b69ec012e071f0714674837a7bfee2c7ec1e1fc137c2f8d90060aa",
   "inputs/calibration.csv": "460153366f6faeb5fe3d6e16ec730520bfe8a4f8baa3f0d5fb63abc5df8e8a23",
   "inputs/spends.csv": "8b6fe8f8764d31515a515dc638504cb03bed494d481de5e18d4cf662800cf621",
   "inputs/notes.csv": "214e8f6a88cd295cea4a744800cc9f2e4494594eb89ae8d282f643327824af41"

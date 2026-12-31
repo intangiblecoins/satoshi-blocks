@@ -638,3 +638,5 @@ date,height,action,rule,detail
 2026-12-30,48308,added,speed,"nonce in lane S2, implies 5.586 MH/s over 378 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
 2026-12-30,50878,added,speed,"nonce in lane S0, implies 15.288 MH/s over 255 seconds since its parent; unspent; on Conor Grogan's main list and Wicked's"
 2026-12-30,51479,added,speed,"nonce in lane S0, implies 5.089 MH/s over 244 seconds since its parent; unspent; on Conor Grogan's main list"
+2026-12-31,26824,added,run,"on another miner's run by start height (3 other blocks of it within 100); all 3 of them were spent and this one never was; extra nonce 63 fits the pattern's counter; on Conor Grogan's main list and Wicked's (Dale Powell, issue #2)"
+2026-12-31,30183,added,run,"on another miner's run by start height (6 other blocks of it within 100); all 6 of them were spent and this one never was; extra nonce 91 fits the pattern's counter; on Conor Grogan's main list and Wicked's (Dale Powell, issue #2)"

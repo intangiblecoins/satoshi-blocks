@@ -1,0 +1,31 @@
+planted = agreed blocks taken off the lists (every k-th weak one, every (100 x k)-th of the rest; k below, - for none)
+at 0.5+: disputed blocks scoring one half or more; other = how many of them are other miners' in truth; claimed = how many
+their own scores say are; cautious: the same count for a cautious score of one half or more
+n.d. = not determined by that world's blocks (standard error over 10), as tools/score.py marks it in its own report
+
+lanes posing as pattern lanes    k  planted  disputed   at 0.5+  other  claimed   cautious 0.5+  other   b_run   b_rate_counter   c
+(1, 6, 7, 8, 9)                  -        0      3156         4      4      1.1              0      0     -0.33     -0.01     +3.91
+(10, 11, 12, 13, 14)             -        0      3126         5      5      1.4              0      0      n.d.     +0.30     -1.44
+(15, 16, 17, 18, 19)             -        0      3117         1      1      0.4              0      0     +0.75     +0.10      n.d.
+(20, 21, 22, 23, 24)             -        0      3070         3      3      1.2              0      0     -0.06     +0.13      n.d.
+(1, 6, 7, 8, 9)                  4      126      3282       128      9     11.4            109      7     +0.52     +0.62     -3.79
+(10, 11, 12, 13, 14)             4      126      3252       134     14     13.6            112      6     +0.48     +0.61     -2.80
+(15, 16, 17, 18, 19)             4      126      3243       130     10     12.9            111      5     +0.55     +0.51     -3.30
+(20, 21, 22, 23, 24)             4      126      3196       129      9     11.7            112      6     +0.45     +0.50     -2.36
+(1, 6, 7, 8, 9)                  2      252      3408       256     12     14.6            245     10     +0.48     +0.76     -4.78
+(10, 11, 12, 13, 14)             2      252      3378       264     16     16.8            249     14     +0.46     +0.73     -3.93
+(15, 16, 17, 18, 19)             2      252      3369       263     17     17.5            244      8     +0.51     +0.66     -4.12
+(20, 21, 22, 23, 24)             2      252      3322       264     15     17.2            248      9     +0.41     +0.62     -3.40
+(1, 6, 7, 8, 9)                  1      504      3660       516     18     22.6            499     13     +0.41     +0.80     -5.66
+(10, 11, 12, 13, 14)             1      504      3630       519     21     22.6            501     14     +0.40     +0.78     -4.89
+(15, 16, 17, 18, 19)             1      504      3621       518     22     22.7            500     14     +0.45     +0.72     -4.82
+(20, 21, 22, 23, 24)             1      504      3574       520     22     22.5            509     17     +0.38     +0.69     -3.87
+
+the planted worlds together, by band of the score: blocks, how many are the pattern's in truth, and what their scores add up to
+(the same blocks recur across worlds)
+  0.00 to 0.01    33,606 blocks        4 the pattern's   scores add up to     33.0   true share 0.000   mean score 0.001
+  0.01 to 0.20     3,393 blocks       11 the pattern's   scores add up to    123.5   true share 0.003   mean score 0.036
+  0.20 to 0.50       295 blocks       57 the pattern's   scores add up to     94.9   true share 0.193   mean score 0.322
+  0.50 to 0.80       339 blocks      240 the pattern's   scores add up to    227.2   true share 0.708   mean score 0.670
+  0.80 to 0.99     1,520 blocks    1,445 the pattern's   scores add up to   1428.2   true share 0.951   mean score 0.940
+  0.99 to 1.00     1,782 blocks    1,771 the pattern's   scores add up to   1779.6   true share 0.994   mean score 0.999

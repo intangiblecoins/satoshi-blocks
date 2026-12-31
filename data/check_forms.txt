@@ -1,0 +1,38 @@
+32,035 blocks: 3,376 disputed and 28,659 other. Ten folds, every tenth block in height order.
+gap = cross-validated log-likelihood minus the best form's; (se) = the standard error of that gap over the ten folds
+
+form                                           numbers   log-likelihood       AIC       BIC   cross-validated      gap (se)     blocks in / out of 0.5 against the form in use
+a level per period; run apart; c                     8        -10160.55   20337.1   20404.1         -10166.70      0.00 (0.00)      0 / 0      <- the form in use
+a level per period; a b each; c                      9        -10160.48   20339.0   20414.3         -10167.75     -1.05 (0.63)      0 / 0   
+a level per period; one b; c                         7        -10164.74   20343.5   20402.1         -10170.37     -3.68 (2.78)      1 / 12  
+a level per period; counter apart; c                 8        -10164.29   20344.6   20411.6         -10171.11     -4.42 (2.56)      0 / 10  
+a level per period; run apart; no c                  7        -10165.85   20345.7   20404.3         -10171.67     -4.97 (3.06)      4 / 3   
+a level per period; rate apart; c                    8        -10164.52   20345.0   20412.0         -10171.75     -5.05 (3.08)      1 / 11  
+a level per period; a b each; no c                   8        -10165.75   20347.5   20414.5         -10172.38     -5.68 (3.30)      4 / 3   
+one level; run apart; c                              4        -10170.62   20349.2   20382.7         -10173.89     -7.19 (3.77)      6 / 6   
+one level; a b each; c                               5        -10169.47   20348.9   20390.8         -10174.12     -7.42 (4.13)      6 / 4   
+one level; one b; c                                  3        -10172.43   20350.9   20376.0         -10174.77     -8.07 (4.13)      5 / 12  
+a level per period; one b; no c                      6        -10170.48   20353.0   20403.2         -10175.03     -8.33 (5.38)      4 / 13  
+one level; counter apart; c                          4        -10172.24   20352.5   20386.0         -10175.18     -8.48 (4.12)      5 / 13  
+one level; rate apart; c                             4        -10171.38   20350.8   20384.3         -10175.45     -8.75 (4.44)      6 / 12  
+a level per period; rate apart; no c                 7        -10170.43   20354.9   20413.5         -10175.73     -9.04 (5.61)      4 / 13  
+a level per period; counter apart; no c              7        -10169.48   20353.0   20411.6         -10175.82     -9.12 (5.10)      4 / 11  
+one level; one b; no c                               2        -10180.73   20365.5   20382.2         -10182.35    -15.65 (6.36)      8 / 15  
+one level; run apart; no c                           3        -10178.82   20363.6   20388.8         -10182.63    -15.93 (5.40)      4 / 11  
+one level; counter apart; no c                       3        -10180.69   20367.4   20392.5         -10183.08    -16.38 (6.43)      8 / 15  
+one level; rate apart; no c                          3        -10180.66   20367.3   20392.4         -10183.66    -16.96 (6.42)      8 / 15  
+one level; a b each; no c                            4        -10178.68   20365.4   20398.9         -10183.98    -17.29 (5.47)      4 / 11  
+
+best by the rule: a level per period; run apart; c
+in use by tools/score.py: a level per period; run apart; c
+fitted, form in use: a1 = +2.5043   a2 = +0.9637   a3 = +1.3544   a4 = +0.8160   a5 = +0.1436   b_run = +0.4012   b_rate_counter = +0.6726   c = -2.3823
+
+SPENDING, which played no part in the rule. Disputed blocks at 0.5 or more under each of the six best forms: how many,
+how many of them are spent, and how many spent ones their own scores predict: for each block, 1 - score times the spent
+share of the other blocks that form puts at 0.5 or more, plus its score times the spent share of agreed blocks in its period
+  a level per period; run apart; c                218 blocks,  15 spent,  11.7 predicted (other blocks at that level: 79% spent)
+  a level per period; a b each; c                 218 blocks,  15 spent,  11.8 predicted (other blocks at that level: 79% spent)
+  a level per period; one b; c                    207 blocks,   9 spent,   8.5 predicted (other blocks at that level: 77% spent)
+  a level per period; counter apart; c            208 blocks,   9 spent,   8.4 predicted (other blocks at that level: 76% spent)
+  a level per period; run apart; no c             219 blocks,  19 spent,  14.1 predicted (other blocks at that level: 80% spent)
+  a level per period; rate apart; c               208 blocks,   9 spent,   9.0 predicted (other blocks at that level: 78% spent)
