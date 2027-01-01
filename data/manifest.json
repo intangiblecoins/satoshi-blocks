@@ -1,5 +1,5 @@
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "blocks": 22486,
  "first_block": 1,
  "last_block": 54316,
@@ -126,7 +126,7 @@
   "inputs/list.csv": "479f0ff4021ca8e91f60138eab43fd5f760f3a8b2ec44e87c91a07a2cd1aadb9",
   "inputs/changes.csv": "c436768267b69ec012e071f0714674837a7bfee2c7ec1e1fc137c2f8d90060aa",
   "inputs/calibration.csv": "460153366f6faeb5fe3d6e16ec730520bfe8a4f8baa3f0d5fb63abc5df8e8a23",
-  "inputs/spends.csv": "8b6fe8f8764d31515a515dc638504cb03bed494d481de5e18d4cf662800cf621",
+  "inputs/spends.csv": "39d7f77ee5d0f49509df9308605c46327ec3813341a6d0fc7b4d0c730fd04858",
   "inputs/notes.csv": "214e8f6a88cd295cea4a744800cc9f2e4494594eb89ae8d282f643327824af41"
  }
 }

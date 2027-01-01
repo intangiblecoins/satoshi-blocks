@@ -3,6 +3,21 @@
 Versions of the list. Each release is a tag; `data/manifest.json` carries the version and the chain tip the spend
 status was read at. Dates are UTC.
 
+## 1.3.0 (2027-01-01)
+
+A time for each spend, and the list as a web page. No block, score or spend status changed.
+
+- **`inputs/spends.csv` has a new column, `spent_time_utc`**: the timestamp of the block each spending transaction is
+  in. The file already named that block. The chain table here ends at block 55,000 and 13 of the 19 spends are in
+  later blocks (56,173, 56,180 and 69,714), so the date of a spend could not be read from this repository alone.
+- `tools/extract_chain.py spends` writes the column from your node. `verify.py` checks it offline against the chain
+  table for the six spends in blocks that table holds, and with `--node` against your node for all 19.
+- **`tools/dashboard.py` draws the list as one web page**, `dashboard.html`, from the files here: the totals, charts of
+  the three readings, the comparison with the other lists, the score's bands, a lookup of any block from 1 to 54,316,
+  the open questions and every spend. Standard library only. The page carries its own data, asks the network for
+  nothing, and prints no public key and no address.
+- Nothing else moved: the list, the scores and the spend status are those of 1.2.0, read at the same tip.
+
 ## 1.2.0 (2026-12-31)
 
 The score, rewritten, and two blocks added after issue #2.

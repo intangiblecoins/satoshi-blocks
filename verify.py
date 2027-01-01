@@ -14,7 +14,9 @@ Offline it checks that
      header rebuilt from the row and the hash of the row above hashes to the recorded hash and meets its difficulty,
      which ties down that block's time and nonce and the hash of the block before it;
   3. the list is the chain's data for exactly the blocks in inputs/list.csv, every block's nonce is in a lane that was
-     in use at its height, and the totals are the manifest's;
+     in use at its height, and the totals are the manifest's; each spend in inputs/spends.csv carries a time later than
+     its reward's own block, and where the block of the spend is in the chain table (heights to 55,000) the time is
+     that block's;
   4. the starting list, worked out from today's list and the first dated change at each height in inputs/changes.csv,
      is 21,953 blocks from 3 to 49,973, and the changes replay from it, in file order and without contradicting one
      another, to exactly today's list, passing on the way through the list that inputs/calibration.csv records as mine
@@ -34,14 +36,15 @@ Offline it checks that
 With --node it also checks that
   7. your node gives the same chain table, block for block;
   8. the recorded tip is a block of your node's chain; every one of the 55,001 rewards, on the list or not, is spent or
-     unspent as recorded, at your node's tip; and each recorded spending transaction is in the block recorded and spends
-     that reward. A reward that has moved since the recorded tip is reported as NEWS, not as a failure of the data.
+     unspent as recorded, at your node's tip; and each recorded spending transaction is in the block recorded, spends
+     that reward, and that block has the time recorded for the spend. A reward that has moved since the recorded tip is
+     reported as NEWS, not as a failure of the data.
 
 Covered by checksum only, because nothing in the repository derives them: data/check_forms.txt, data/check_known_answer.txt
 and data/check_sensitivity.txt (each names the tool that prints it again, in about a minute); the dates and the wording in inputs/changes.csv; for the 1,318 blocks with more than one
 transaction, the time, the nonce and the transaction count in the chain table, and for the 196 of them whose next block
-also has more than one, the hash; and, offline, the spend status of every block and the tip it was read at. --node
-checks all of these but the first two.
+also has more than one, the hash; and, offline, the spend status of every block, the tip it was read at, and the time
+of a spend in a block after 55,000. --node checks all of these but the first two.
 
 Needs `rest=1` in bitcoin.conf for --node. Python 3.9+ standard library only. Exit status 0 when everything holds.
 """
@@ -197,6 +200,19 @@ def offline(quick):
           "the status file names output 0 of each block's own coinbase transaction, for the same 55,001 blocks")
     check(set(spends) <= {r["height"] for r in lst}, "every recorded spend is of a block on the list",
           str(sorted(set(spends) - {r["height"] for r in lst})[:5]))
+    bad, in_table = "", 0
+    for h, sp in spends.items():
+        when, sh = sp.get("spent_time_utc", ""), int(sp["spent_height"])
+        if not build_data.is_utc(when):
+            bad = bad or f"block {h}: {when!r} is not a UTC time"
+        elif int(h) in C and when <= build_data.utc(C[int(h)]["time"]):
+            bad = bad or f"block {h}: spent at {when}, not after its own block ({build_data.utc(C[int(h)]['time'])})"
+        elif sh in C:
+            in_table += 1
+            if when != build_data.utc(C[sh]["time"]):
+                bad = bad or f"block {h}: spent in block {sh} at {when}, but the chain table has {build_data.utc(C[sh]['time'])}"
+    check(not bad, f"each of the {len(spends)} recorded spends has a time after its reward's own block, and the {in_table} spent "
+                   f"in a block of the chain table have that block's time", bad)
     bad = ""
     total = unspent_sat = 0
     for r in rows:
@@ -451,13 +467,18 @@ def online(url, C, rows, man):
     else:
         print(f"  ok    all {sum(1 for r in recorded if r['unspent'] == '1'):,} rewards recorded unspent at block {at:,}, "
               f"{sum(1 for r in rows if r['status'] == 'unspent'):,} of them on the list, are unspent at block {max(t[0] for t in tips):,}")
+    spend_times = {r["height"]: r["spent_time_utc"] for r in read("inputs", "spends.csv")}
     bad = ""
     for r in rows:
         if r["status"] == "spent":
-            txid = extract_chain.find_spend(node, r["coinbase_txid"], int(r["spent_height"]))
+            txid, when = extract_chain.spend_in_block(node, r["coinbase_txid"], int(r["spent_height"]))
             if txid != r["spent_txid"]:
                 bad = bad or f"block {r['height']}: found {txid}, recorded {r['spent_txid']}"
-    check(not bad, "each recorded spending transaction is in its block and spends that reward", bad)
+            elif extract_chain.utc(when) != spend_times.get(r["height"]):
+                bad = bad or (f"block {r['height']}: block {r['spent_height']} has the time {extract_chain.utc(when)}, "
+                              f"recorded {spend_times.get(r['height'])}")
+    check(not bad, "each recorded spending transaction is in its block and spends that reward, and the block has the "
+                   "recorded time", bad)
 
 
 def main():

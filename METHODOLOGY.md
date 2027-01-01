@@ -11,7 +11,8 @@ plain counts over the published files: the scores, the open questions, the spend
 `data/coinbase_status.csv.gz`, and the files of release 1.1 where 1.1 is quoted. A few come from side tests of mine
 that no tool here prints, and each of those says so where it appears. All dates are UTC.
 
-This is the method of version 1.2. What changed in 1.1 and in 1.2, and why, is in sections 10 and 11.
+This is the method of version 1.2, which version 1.3 did not change. What changed in 1.1 and in 1.2, and why, is in
+sections 10 and 11.
 
 ## 1. What is being identified
 
@@ -972,6 +973,6 @@ cannot give you are judgments and snapshots:
   since; it writes nothing. The `mine` column is my list before the comparison.
 - `inputs/changes.csv`: the dated history.
 
-`inputs/spends.csv` (the transaction that spent each of the 19 spent rewards) can be checked against a node with
-`verify.py --node`. `inputs/notes.csv` is where a hand-written chain fact can be attached to an open question; it is
+`inputs/spends.csv` (the transaction that spent each of the 19 spent rewards, its block and that block's time) can be
+checked against a node with `verify.py --node`. `inputs/notes.csv` is where a hand-written chain fact can be attached to an open question; it is
 empty in this version.

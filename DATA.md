@@ -141,12 +141,12 @@ not spendable and reads 0.
 ## `inputs/`
 
 The judgments, snapshots and notes a node cannot give you, and the spend records. (Given the heights in `spends.csv`,
-`tools/extract_chain.py spends` finds the spending transactions on a node again.)
+`tools/extract_chain.py spends` finds the spending transactions, and the times of their blocks, on a node again.)
 
 | File | Columns | Meaning |
 |---|---|---|
 | `list.csv` | `height`, `basis` | Which blocks are on the list. This is the judgment being published. |
 | `changes.csv` | `date`, `height`, `action`, `rule`, `detail` | Every change since the starting list: `removed`, `added` or `restored`, the rule applied and the evidence. 641 rows. |
 | `calibration.csv` | `height`, `mine`, `grogan`, `wicked` | The three lists as read on December 30, 2026: `mine` is this list before that day's changes. A block in a lane in use and on all three is "agreed"; the readings are calibrated on those. |
-| `spends.csv` | `height`, `spent_height`, `spent_txid` | The spending transaction of each of the 19 spent rewards. |
+| `spends.csv` | `height`, `spent_height`, `spent_txid`, `spent_time_utc` | The spending transaction of each of the 19 spent rewards, the block it is in, and that block's timestamp (new in version 1.3). |
 | `notes.csv` | `height`, `note` | Hand-written chain facts appended to an open question's note. Empty in this version. |

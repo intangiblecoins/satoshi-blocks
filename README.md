@@ -15,8 +15,8 @@ does not say who holds the keys, and nothing here proves ownership.
 | Spent | 19 rewards, 950 BTC, all in 2009 and 2010 |
 | Also on two other public lists | 22,304 blocks |
 
-All dates in this repository are UTC. This is version 1.2; [CHANGELOG.md](CHANGELOG.md) says what changed. The score
-beside the list was rewritten, and two blocks were added (version 1.1 had 22,484).
+All dates in this repository are UTC. This is version 1.3; [CHANGELOG.md](CHANGELOG.md) says what changed. It adds the
+time of each spend and a tool that draws the list as a web page. The list and the scores are those of version 1.2.
 
 ## Download
 
@@ -36,6 +36,18 @@ Column by column: [DATA.md](DATA.md).
 is the usual way to name that key, and it is what explorers show, but it is a different script: coins later sent *to*
 one of these addresses are not the block reward, and they are not counted here. Use the outpoint (`coinbase_txid`,
 `vout`) when you want the reward itself.
+
+## See it as a page
+
+```
+python3 tools/dashboard.py        # writes dashboard.html here: open it in a browser
+```
+
+One file, drawn from the data in this repository: the list and what it holds, when the blocks were mined, the three
+readings as charts, how the list was made and how it compares with the other two, the score of the blocks in dispute,
+a lookup of any block from 1 to 54,316, the open questions, and every spend of a reward on the list. It needs only
+Python, and the page asks the network for nothing. Before it draws, it counts every total again and compares it with
+`data/manifest.json`; if one differs it writes nothing and points you to `verify.py`.
 
 ## How the list was made
 

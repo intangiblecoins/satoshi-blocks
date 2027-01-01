@@ -10,7 +10,8 @@ It needs only `rest=1` in bitcoin.conf: no RPC password, no wallet, no transacti
     python3 tools/extract_chain.py status --node http://127.0.0.1:8332 --chain data/chain_0_55000.csv.gz \
                                           --out data/coinbase_status.csv.gz --tip-out data/tip.json
 
-    # the transaction that spent a reward, found in the block you name (one line per reward: height,spent_height)
+    # the transaction that spent a reward and the time of its block, found in the block you name (one line per
+    # reward: height,spent_height)
     python3 tools/extract_chain.py spends --node http://127.0.0.1:8332 --chain data/chain_0_55000.csv.gz \
                                           --hints inputs/spends.csv --out /tmp/spends_found.csv
 """
@@ -138,14 +139,25 @@ def cmd_status(a):
     print(f"{n:,} of {len(rows):,} first coinbase outputs unspent at block {tip_height:,} ({tip_hash})")
 
 
-def find_spend(node, txid, spent_height):
-    """the transaction in block `spent_height` that spends output 0 of `txid`, or None"""
+def utc(ts):
+    """a block's Unix time as the list prints it, 2009-01-09T02:54:25Z"""
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(ts)))
+
+
+def spend_in_block(node, txid, spent_height):
+    """(the transaction in block `spent_height` that spends output 0 of `txid`, or None; that block's time)"""
     bh = node.get(f"blockhashbyheight/{spent_height}.json")["blockhash"]
-    for tx in node.get(f"block/{bh}.json")["tx"]:
+    b = node.get(f"block/{bh}.json")
+    for tx in b["tx"]:
         for vin in tx["vin"]:
             if vin.get("txid") == txid and vin.get("vout") == 0:
-                return tx["txid"]
-    return None
+                return tx["txid"], b["time"]
+    return None, b["time"]
+
+
+def find_spend(node, txid, spent_height):
+    """the transaction in block `spent_height` that spends output 0 of `txid`, or None"""
+    return spend_in_block(node, txid, spent_height)[0]
 
 
 def cmd_spends(a):
@@ -154,16 +166,16 @@ def cmd_spends(a):
     found = missing = 0
     with open(a.hints, newline="") as f, btc.open_out(a.out) as g:
         w = csv.writer(g, lineterminator="\n")
-        w.writerow(["height", "spent_height", "spent_txid"])
+        w.writerow(["height", "spent_height", "spent_txid", "spent_time_utc"])
         for r in csv.DictReader(f):
             h, sh = int(r["height"]), int(r["spent_height"])
-            txid = find_spend(node, cb[h], sh)
+            txid, when = spend_in_block(node, cb[h], sh)
             if txid is None:
                 missing += 1
                 print(f"  block {h:,}: no transaction in block {sh:,} spends its reward", file=sys.stderr)
             else:
                 found += 1
-            w.writerow([h, sh, txid or ""])
+            w.writerow([h, sh, txid or "", utc(when)])
     print(f"{found} spends found, {missing} not found")
     if missing:
         raise SystemExit(1)

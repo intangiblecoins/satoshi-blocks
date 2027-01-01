@@ -5,7 +5,7 @@
 
 Reads   inputs/list.csv           which blocks are on the list and how each got there
         inputs/calibration.csv    the three lists as read on 2026-12-30
-        inputs/spends.csv         the spending transaction of each spent reward on the list
+        inputs/spends.csv         the spending transaction of each spent reward on the list, its block and that block's time
         inputs/notes.csv          hand-written chain facts added to an open question's note
         data/chain_0_55000.csv.gz     (tools/extract_chain.py chain)
         data/coinbase_status.csv.gz   (tools/extract_chain.py status) and data/tip.json
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import btc  # noqa: E402
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 SOURCES = {
     "grogan": "github.com/jconorgrogan/satoshi-bitcoin-ledger at commit ebdaaf8 (2026-12-30), main list = HIGH + MED",
     "wicked": "wickedsmartbitcoin.com/patoshi_pattern, patoshi_blocks.csv generated 2026-12-30 04:20 UTC "
@@ -87,6 +87,14 @@ def btc_amount(sat):
 
 def utc(ts):
     return datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def is_utc(text):
+    """is this a time as this repository prints one, 2009-01-09T02:54:25Z?"""
+    try:
+        return datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%dT%H:%M:%SZ") == text
+    except ValueError:
+        return False
 
 
 def write_csv(path, header, rows):
@@ -156,6 +164,12 @@ def assemble():
     lst = {int(r["height"]): r for r in read(D("inputs", "list.csv"))}
     cal = {int(r["height"]): r for r in read(D("inputs", "calibration.csv"))}
     spends = {int(r["height"]): r for r in read(D("inputs", "spends.csv"))}
+    for h, sp in spends.items():                             # a spend's time is its block's (version 1.3)
+        sh = int(sp["spent_height"])
+        if not is_utc(sp["spent_time_utc"]):
+            raise SystemExit(f"block {h}: inputs/spends.csv has no UTC time for its spend ({sp['spent_time_utc']!r})")
+        if sh in chain and utc(chain[sh]["time"]) != sp["spent_time_utc"]:
+            raise SystemExit(f"block {h}: inputs/spends.csv gives block {sh} a time the chain table does not")
     notes = {int(r["height"]): r["note"] for r in read(D("inputs", "notes.csv"))}
     with open(D("data", "tip.json")) as f:
         tip = json.load(f)
